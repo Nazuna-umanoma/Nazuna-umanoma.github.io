@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- 入力内容を外へ送らないための制限：通信（fetch・XHR など）とフォーム送信は禁止。
+         外から読み込むのは Google Fonts だけ。スクリプト・画像はこのサイトのものだけ -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>プロット帳 | 凪不凪</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../common/common.css?v=2">
+    <link rel="stylesheet" href="plot.css?v=1">
+</head>
+<body>
+    <!-- 上部の固定バー -->
+    <header class="header plot-bar" id="plot-bar">
+        <div class="bar-brand">
+            <a href="../index.html" class="home-link"><img src="../nazuna.webp" alt="凪不凪のプロフィールへ"></a>
+            <span class="app-name">プロット帳</span>
+        </div>
+        <p class="save-status" id="save-status" role="status" aria-live="polite">読み込み中…</p>
+        <div class="bar-actions">
+            <div class="mode-switch" role="group" aria-label="画面の切り替え">
+                <button type="button" id="mode-edit" aria-pressed="true">編集</button>
+                <button type="button" id="mode-output" aria-pressed="false">出力</button>
+            </div>
+            <button type="button" class="bar-copy" id="md-copy" aria-label="Markdownで全文をコピー">MDコピー</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>プロット帳</h1>
+            <p>小説のプロットを練るためのノートです。入力はこの端末のブラウザにだけ自動保存されます。</p>
+        </section>
+
+        <!-- 編集画面 -->
+        <div id="edit-view">
+            <nav class="chips" id="chips" aria-label="項目へ移動"></nav>
+            <div id="editor"></div>
+        </div>
+
+        <!-- 出力画面 -->
+        <div id="output-view" hidden>
+            <section class="card" aria-labelledby="output-title">
+                <h2 id="output-title">出力</h2>
+                <fieldset class="format-switch">
+                    <legend>形式</legend>
+                    <label><input type="radio" name="format" value="md" checked> Markdown</label>
+                    <label><input type="radio" name="format" value="txt"> テキスト</label>
+                </fieldset>
+                <div class="output-actions">
+                    <button type="button" class="btn btn-primary btn-copy-all" id="copy-all">全文をコピー（Markdown）</button>
+                    <button type="button" class="btn btn-ghost" id="download">ダウンロード（.md）</button>
+                </div>
+                <pre class="preview" id="preview" tabindex="0" aria-label="出力のプレビュー"></pre>
+                <p class="char-count" id="char-count"></p>
+            </section>
+
+            <section class="card" aria-labelledby="import-title">
+                <h2 id="import-title">続きから書く</h2>
+                <p>このアプリで書き出したMarkdownを読み込むと、続きから編集できます。読み込むと今の入力内容は置き換わります（直後なら「元に戻す」で戻せます）。テキスト形式は読み込めません。</p>
+                <div class="import-row">
+                    <label class="btn btn-ghost file-btn">
+                        Markdownファイルを選ぶ
+                        <input type="file" id="import-file" accept=".md,.markdown,.txt" class="visually-hidden">
+                    </label>
+                </div>
+                <div class="field">
+                    <label for="import-paste" class="field-label">またはMarkdownを貼り付ける</label>
+                    <textarea id="import-paste" class="input" rows="5" placeholder="ここに貼り付け"></textarea>
+                </div>
+                <div class="import-row">
+                    <button type="button" class="btn btn-ghost" id="import-paste-btn">貼り付けた内容を読み込む</button>
+                </div>
+                <p class="import-message" id="import-message" role="alert" hidden></p>
+                <ul class="notes">
+                    <li>入力はこのブラウザにも自動保存されますが、ブラウザのデータを消すと失われます。Markdownをコピーや保存で手元に残しておくと安心です。</li>
+                    <li>このページが入力内容を外部へ送信することはありません。</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="btn-area">
+            <a href="../index.html" class="btn btn-ghost">プロフィールに戻る</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span class="copyright-year">2026</span> 凪不凪（ナズナ）. All rights reserved.</p>
+    </footer>
+
+    <!-- 画面下の通知 -->
+    <div class="toast" id="toast">
+        <p class="toast-text" id="toast-text" role="status" aria-live="polite"></p>
+        <button type="button" class="toast-undo" id="toast-undo" hidden>元に戻す</button>
+    </div>
+
+    <script src="../common/site.js?v=1"></script>
+    <script src="plot.js?v=1"></script>
+</body>
+</html>
