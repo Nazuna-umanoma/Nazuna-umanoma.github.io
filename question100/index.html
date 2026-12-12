@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>100の質問 - 凪不凪（ナズナ）</title>
   <link rel="stylesheet" href="../common/common.css?v=2">
-  <link rel="stylesheet" href="question100.css?v=1">
+  <link rel="stylesheet" href="question100.css?v=2">
 </head>
 <body>
   <header class="header">
@@ -39,7 +39,7 @@
       <ul class="rule-list">
         <li>全部で <strong>100問</strong> 出題されます。</li>
         <li>答えたくない質問は <strong>スキップ</strong> できます。スキップした分は別の質問が追加され、合計100問になります。</li>
-        <li>回答が終わると、質問と回答をまとめた <strong>1枚の画像（PNG）</strong> を保存できます。</li>
+        <li>回答が終わると、質問と回答をまとめた <strong>画像（PNG・50問ずつ2枚）</strong> を保存できます。</li>
       </ul>
 
       <div class="btn-area">
@@ -115,13 +115,14 @@
       </div>
 
       <div class="btn-area result-actions">
-        <button type="button" class="btn btn-primary" id="btn-download">画像を保存する（PNG）</button>
+        <button type="button" class="btn btn-primary" id="btn-download">画像を保存する（PNG・2枚）</button>
         <button type="button" class="btn btn-ghost" id="btn-copy-text">テキストをコピー</button>
       </div>
       <p class="copy-toast" id="copy-toast" role="status" hidden></p>
 
       <div class="image-preview-wrap">
-        <img id="result-image" class="result-image" alt="100の質問の回答結果画像">
+        <img id="result-image-1" class="result-image" alt="100の質問の回答結果画像（Q1〜Q50）">
+        <img id="result-image-2" class="result-image" alt="100の質問の回答結果画像（Q51〜Q100）">
       </div>
 
       <div class="btn-area">
@@ -140,6 +141,6 @@
 
   <script src="../common/site.js?v=1"></script>
   <script src="data.js?v=1"></script>
-  <script src="question100.js?v=1"></script>
+  <script src="question100.js?v=2"></script>
 </body>
 </html>

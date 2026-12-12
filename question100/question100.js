@@ -34,7 +34,10 @@
   const btnDownload = document.getElementById("btn-download");
   const btnCopyText = document.getElementById("btn-copy-text");
   const copyToast = document.getElementById("copy-toast");
-  const resultImage = document.getElementById("result-image");
+  const resultImages = [
+    document.getElementById("result-image-1"),
+    document.getElementById("result-image-2"),
+  ];
   const btnRestart = document.getElementById("btn-restart");
 
   // セッション状態
@@ -44,7 +47,7 @@
     pendingQueue: [],  // これから出題される質問の配列
     unusedPool: [],    // まだ使われていないランダムプールのユニット配列
     skippedCount: 0,
-    lastDataUrl: ""
+    lastDataUrls: []
   };
 
   // 配列シャッフル（Fisher-Yates）
@@ -303,8 +306,27 @@
     showView("result");
   }
 
-  // Canvas で100問の回答画像を生成（2カラムレイアウト）
+  // 1枚あたりの問題数（100問を50問ずつ2枚に分けて出力）
+  const ITEMS_PER_IMAGE = 50;
+
+  // Canvas で回答画像を生成（50問ずつ、各画像は2カラムレイアウト）
   function generateResultImage() {
+    const pageTotal = Math.ceil(state.answered.length / ITEMS_PER_IMAGE);
+    state.lastDataUrls = [];
+    for (let page = 0; page < pageTotal; page++) {
+      const start = page * ITEMS_PER_IMAGE;
+      const items = state.answered.slice(start, start + ITEMS_PER_IMAGE);
+      state.lastDataUrls.push(renderResultCanvas(items, start, page + 1, pageTotal));
+    }
+    resultImages.forEach((img, idx) => {
+      const url = state.lastDataUrls[idx];
+      img.hidden = !url;
+      if (url) img.src = url;
+    });
+  }
+
+  // 指定範囲の回答を1枚の画像に描画して dataURL を返す
+  function renderResultCanvas(items, startIndex, pageNo, pageTotal) {
     const displayName = state.userName.trim();
     const today = new Date();
     const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
@@ -352,15 +374,15 @@
       return lines;
     }
 
-    // 100問を左右2列（各50問）に分割し、それぞれの高さを事前計算
-    const half = Math.ceil(state.answered.length / 2);
-    const leftItems = state.answered.slice(0, half);
-    const rightItems = state.answered.slice(half);
+    // この画像の問題を左右2列に分割し、それぞれの高さを事前計算
+    const half = Math.ceil(items.length / 2);
+    const leftItems = items.slice(0, half);
+    const rightItems = items.slice(half);
 
-    function prepareColumn(items, startIndex) {
+    function prepareColumn(colItems, colStart) {
       let totalH = 0;
-      const prepared = items.map((item, idx) => {
-        const num = startIndex + idx + 1;
+      const prepared = colItems.map((item, idx) => {
+        const num = colStart + idx + 1;
         const qLines = wrapText(mCtx, `Q${num}. ${item.text}`, innerW, qFont);
         const aLines = wrapText(mCtx, `A. ${item.answer}`, innerW, aFont);
         const boxH = cardPadY * 2 + qLines.length * qLineH + 8 + aLines.length * aLineH;
@@ -371,8 +393,8 @@
       return { prepared, totalH };
     }
 
-    const leftCol = prepareColumn(leftItems, 0);
-    const rightCol = prepareColumn(rightItems, half);
+    const leftCol = prepareColumn(leftItems, startIndex);
+    const rightCol = prepareColumn(rightItems, startIndex + half);
     const bodyH = Math.max(leftCol.totalH, rightCol.totalH);
     const H = headerH + bodyH + footerH;
 
@@ -397,6 +419,15 @@
     ctx.fillStyle = "#ffffff";
     ctx.font = '700 44px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
     ctx.fillText("100の質問", padX, 74);
+
+    // ページ表示（例：Q1〜Q50 ／ 1/2）
+    if (pageTotal > 1) {
+      const endNum = startIndex + items.length;
+      ctx.textAlign = "right";
+      ctx.font = '700 26px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
+      ctx.fillText(`Q${startIndex + 1}〜Q${endNum}（${pageNo}/${pageTotal}）`, W - padX, 74);
+      ctx.textAlign = "left";
+    }
 
     ctx.font = '500 24px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
     ctx.fillStyle = "#dce8f7";
@@ -459,24 +490,32 @@
     ctx.fillStyle = "#6c7a89";
     ctx.font = '400 18px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
     ctx.textAlign = "center";
-    ctx.fillText("100の質問 / 凪不凪（ナズナ）", W / 2, H - 34);
+    const footerText = pageTotal > 1
+      ? `100の質問 / 凪不凪（ナズナ）　${pageNo}/${pageTotal}`
+      : "100の質問 / 凪不凪（ナズナ）";
+    ctx.fillText(footerText, W / 2, H - 34);
     ctx.textAlign = "left";
 
-    state.lastDataUrl = canvas.toDataURL("image/png");
-    resultImage.src = state.lastDataUrl;
+    return canvas.toDataURL("image/png");
   }
 
-  // 画像ダウンロード
+  // 画像ダウンロード（2枚を順番に保存）
   function downloadResultImage() {
-    if (!state.lastDataUrl) return;
+    const urls = state.lastDataUrls || [];
+    if (urls.length === 0) return;
     const safeName = state.userName.trim().replace(/[\\/:*?"<>|]/g, "_");
-    const filename = safeName ? `question100_${safeName}.png` : "question100_result.png";
-    const a = document.createElement("a");
-    a.href = state.lastDataUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const base = safeName ? `question100_${safeName}` : "question100_result";
+    urls.forEach((url, idx) => {
+      // 連続ダウンロードがブラウザに弾かれにくいよう少し間隔をあける
+      setTimeout(() => {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = urls.length > 1 ? `${base}_${idx + 1}.png` : `${base}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, idx * 400);
+    });
   }
 
   // テキストコピー

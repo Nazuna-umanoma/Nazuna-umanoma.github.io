@@ -287,3 +287,6 @@
   width: 100%;
   height: auto;
 }
+.result-image + .result-image {
+  border-top: 1px solid var(--border);
+}
