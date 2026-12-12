@@ -1,34 +1,39 @@
 /* 100の質問 専用スタイル（common.css の変数を拡張・上書き） */
 :root {
   --accent: #3b6ea5;
-  --accent-heading: #f0f8ff;
-  --header-hover: #3b6ea5;
-  --hero-color: #2a5280;
+  --accent-text: #2a5280;   /* 文字に使う差し色（ダークモードでは明るくする） */
+  --tint-bg: #e8f0f9;       /* 質問タグ・注記の淡い下地 */
+  --tint-text: #2a5280;     /* その上の文字 */
+  --danger: #c0392b;        /* リセットボタンの背景（白文字） */
+  --danger-hover: #a53023;
+  --danger-text: #c0392b;   /* エラー文字（ダークモードでは明るくする） */
+  --focus-glow: rgba(59, 110, 165, 0.25); /* 入力欄フォーカス時の外側のにじみ */
+
+  /* 共通部分の差し色（common.css の説明を参照） */
+  --accent-heading: var(--accent);
+  --header-hover: #90bef0;  /* ヘッダーは常に黒地なので両モード共通 */
+  --hero-color: var(--accent-text);
   --hero-spacing: 0.04em;
   --badge-bg: #2a5280;
   --btn-primary: #3b6ea5;
   --btn-primary-hover: #2f5987;
-  --ghost-border: #c5d4e5;
-  --ghost-hover: #f3f7fc;
-  --focus-ring: rgba(59, 110, 165, 0.35);
-  --danger: #c0392b;
-  --danger-hover: #a53023;
+  --ghost-border: #7393b8;
+  --ghost-hover: var(--accent-text);
+  --focus-ring: #3b6ea5;    /* 白地と黒いヘッダーの両方で 3:1 以上 */
 }
 
+/* ダークモード：文字や線に使う色を明るくする（白文字を載せるボタンはライトと同じ濃さのまま） */
 @media (prefers-color-scheme: dark) {
   :root {
     --accent: #6ea8e5;
-    --accent-heading: #f0f8ff;
-    -header-hover: 3b6ea5;
-    --hero-color: #90bef0;
+    --accent-text: #90bef0;
+    --tint-bg: rgba(110, 168, 229, 0.16);
+    --tint-text: #cfe3f8;
+    --danger-text: #ff8a80;
+    --focus-glow: rgba(110, 168, 229, 0.35);
     --badge-bg: rgba(110, 168, 229, 0.16);
-    --btn-primary: #4a83be;
-    --btn-primary-hover: #5c95cf;
-    --ghost-border: #3b4b5c;
-    --ghost-hover: rgba(110, 168, 229, 0.12);
-    --focus-ring: rgba(110, 168, 229, 0.4);
-    --danger: #e05c4f;
-    --danger-hover: #c94b3f;
+    --ghost-border: #5f7d9e;
+    --focus-ring: #90bef0;
   }
 }
 
@@ -36,7 +41,7 @@
   margin-top: 0;
   margin-bottom: 1rem;
   font-size: 1.2rem;
-  color: var(--accent-heading);
+  color: var(--accent-text);
 }
 
 .field-group {
@@ -70,7 +75,7 @@
 .text-area:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
 .text-area {
@@ -101,7 +106,7 @@
 .progress-count {
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--accent-heading);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -111,8 +116,8 @@
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  background: var(--badge-bg);
-  color: var(--accent-heading);
+  background: var(--tint-bg);
+  color: var(--tint-text);
 }
 
 .progress-track {
@@ -143,8 +148,8 @@
 .set-note {
   margin: 0 0 1rem;
   font-size: 0.85rem;
-  color: var(--accent-heading);
-  background: var(--badge-bg);
+  color: var(--tint-text);
+  background: var(--tint-bg);
   padding: 0.45rem 0.75rem;
   border-radius: 8px;
 }
@@ -159,7 +164,7 @@
 
 .form-error {
   font-size: 0.85rem;
-  color: var(--danger);
+  color: var(--danger-text);
   font-weight: 600;
 }
 
@@ -270,7 +275,7 @@
   text-align: center;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--accent-heading);
+  color: var(--accent-text);
   margin: 0 0 1rem;
 }
 
@@ -279,7 +284,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 .result-image {

@@ -487,7 +487,7 @@
     drawColumn(rightCol, padX + colW + colGap);
 
     // フッター
-    ctx.fillStyle = "#6c7a89";
+    ctx.fillStyle = "#5a6878";
     ctx.font = '400 18px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
     ctx.textAlign = "center";
     const footerText = pageTotal > 1
