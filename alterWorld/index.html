@@ -12,37 +12,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&amp;family=Pirata+One&amp;family=Zen+Antique&amp;family=Zen+Old+Mincho:wght@400;700&amp;display=swap">
     <!-- このページは他のページから独立した見た目なので、common.css は読み込まない -->
-    <link rel="stylesheet" href="alterWorld.css?v=2">
+    <link rel="stylesheet" href="alterWorld.css?v=4">
 </head>
 <body>
     <header class="hero" id="top">
-        <!-- End Night：電線の走る現代の夜に、月を背にしたドラゴン -->
+        <!-- End Night：月夜のビル街。遠くのビルの屋上に、ドラゴンがたたずむ -->
         <svg class="scene scene-en" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
             <defs>
-                <linearGradient id="en-sky" x2="0" y2="1"><stop stop-color="#050b0d"/><stop offset="1" stop-color="#2c5450"/></linearGradient>
+                <linearGradient id="en-sky" x2="0" y2="1"><stop stop-color="#050b0d"/><stop offset=".8" stop-color="#34605a"/></linearGradient>
                 <radialGradient id="en-glow"><stop offset=".45" stop-color="#d9e3a8" stop-opacity=".42"/><stop offset="1" stop-color="#d9e3a8" stop-opacity="0"/></radialGradient>
                 <linearGradient id="en-moon" x2="1" y2="1"><stop stop-color="#f3f6d6"/><stop offset="1" stop-color="#b9c98c"/></linearGradient>
             </defs>
             <path fill="url(#en-sky)" d="M0,0H1600V900H0Z"/>
             <circle cx="1310" cy="330" r="470" fill="url(#en-glow)"/>
             <circle cx="1310" cy="330" r="236" fill="url(#en-moon)"/>
-            <g fill="#a3b47c" opacity=".5"><ellipse cx="1230" cy="240" rx="46" ry="38"/><ellipse cx="1400" cy="440" rx="58" ry="44"/><ellipse cx="1420" cy="230" rx="24" ry="20"/><ellipse cx="1210" cy="430" rx="30" ry="24"/></g>
-            <path fill="#1f403f" d="M0,690 L160,600 L250,640 L420,520 L520,590 L640,540 L800,650 L960,560 L1090,630 L1240,540 L1380,630 L1500,570 L1600,620 V900 H0Z"/>
-            <path fill="#142c2d" d="M0,760 C200,690 380,740 560,710 C800,670 980,740 1180,700 C1340,670 1480,700 1600,680 V900 H0Z"/>
-            <use href="#dragon" class="fly" fill="#060d0f" transform="translate(1310 335) rotate(-14) scale(1.3)"/>
-            <!-- 電柱と電線 -->
-            <g fill="none" stroke="#04090a">
-                <path stroke-width="3" d="M-20,560 Q340,680 700,596 M-20,590 Q340,700 700,612 M700,596 Q830,640 960,556 M700,612 Q830,654 960,578 M960,556 Q1190,650 1490,440 M960,578 Q1190,676 1490,484 M1490,440 Q1560,430 1620,400 M1490,484 Q1560,474 1620,448"/>
-                <path stroke-width="6" d="M700,580V780 M682,596H718 M686,612H714"/>
-                <path stroke-width="10" d="M960,534V800 M932,556H988 M938,578H982"/>
-                <path stroke-width="18" d="M1490,400V880 M1436,440H1544 M1446,484H1534"/>
+            <g fill="#a3b47c" opacity=".5"><ellipse cx="1190" cy="250" rx="46" ry="38"/><ellipse cx="1450" cy="400" rx="50" ry="42"/><ellipse cx="1420" cy="190" rx="24" ry="20"/><ellipse cx="1150" cy="390" rx="28" ry="24"/></g>
+            <!-- 奥のビル（細い線はアンテナ） -->
+            <path fill="#234644" d="M-10,520h90V900h-90z M90,440h70V900h-70z M170,500h110V900h-110z M290,380h60V900h-60z M360,470h100V900h-100z M470,410h80V900h-80z M560,500h120V900h-120z M690,350h60V900h-60z M760,450h90V900h-90z M860,390h110V900h-110z M980,480h70V900h-70z M1060,420h90V900h-90z M1160,520h60V900h-60z M1390,500h80V900h-80z M1480,430h60V900h-60z M1550,480h60V900h-60z M318,380V310h4v70z M718,350V262h4v88z M1508,430V370h4v60z"/>
+            <path fill="#9fb487" d="M135,474h8v8h-8zM330,396h8v8h-8zM330,468h8v8h-8zM385,486h8v8h-8zM427,486h8v8h-8zM730,456h8v8h-8zM773,484h8v8h-8zM801,484h8v8h-8zM815,484h8v8h-8zM801,538h8v8h-8zM815,556h8v8h-8zM946,424h8v8h-8zM876,460h8v8h-8zM890,460h8v8h-8zM904,478h8v8h-8zM946,568h8v8h-8zM997,514h8v8h-8zM997,532h8v8h-8zM1011,532h8v8h-8zM997,568h8v8h-8zM1101,454h8v8h-8zM1073,544h8v8h-8zM1129,544h8v8h-8zM1087,562h8v8h-8zM1115,562h8v8h-8zM1419,534h8v8h-8zM1447,552h8v8h-8zM1576,568h8v8h-8zM302,396h8v8h-8zM787,484h8v8h-8zM801,520h8v8h-8zM918,568h8v8h-8zM1025,496h8v8h-8zM1073,562h8v8h-8zM1101,562h8v8h-8zM1115,580h8v8h-8zM1520,482h8v8h-8z" opacity=".55"/>
+            <!-- ドラゴンのいるビル -->
+            <path fill="#0c1c1e" d="M1238,446h118V900h-118z M1231,446h132v8h-132z"/>
+            <path fill="#d9e3a8" d="M1265,462h8v8h-8zM1279,480h8v8h-8zM1335,480h8v8h-8zM1265,498h8v8h-8zM1293,534h8v8h-8zM1251,552h8v8h-8zM1293,552h8v8h-8zM1265,570h8v8h-8zM1335,570h8v8h-8z"/><path fill="#f0b45c" d="M1279,462h8v8h-8zM1251,480h8v8h-8zM1293,570h8v8h-8z"/>
+            <g transform="translate(1300 447) scale(.66)">
+                <path fill="#1b3231" d="M-16,-118 C-24,-170 -6,-232 12,-280 L8,-300 L24,-281 C46,-262 62,-236 70,-204 L24,-110Z"/>
+                <g fill="#060d0f">
+                    <path d="M-10,-112 C8,-158 32,-208 54,-262 L52,-283 L66,-262 C114,-236 152,-178 160,-94 C147,-117 131,-124 116,-118 C119,-96 113,-74 100,-56 C95,-80 84,-90 70,-90 C67,-74 60,-60 46,-48 Z"/>
+                    <path d="M-34,-128 C-56,-104 -52,-64 -36,-42 L-42,-8 L-58,0 H-16 L-15,-36 C-6,-28 2,-22 8,-18 L0,-7 L-12,0 H46 C72,-10 76,-44 58,-72 C42,-98 16,-118 -2,-138 Z"/>
+                    <path d="M4,-126 C-10,-150 -2,-178 -13,-200 L14,-212 L-11,-212 L8,-236 L-24,-219 C-36,-223 -47,-215 -56,-207 L-85,-196 L-83,-188 L-58,-185 L-76,-177 L-48,-176 C-36,-176 -34,-166 -39,-152 C-46,-134 -54,-116 -44,-92 Z"/>
+                    <path d="M48,-44 C92,-26 114,0 114,42 C114,78 100,102 107,134 L124,142 L104,172 L88,144 L97,136 C88,102 101,76 98,44 C96,16 74,0 40,0Z"/>
+                </g>
+                <path fill="#f0b45c" d="M-50,-205l9,-4l-2,7z"/>
             </g>
-            <path fill="#04090a" d="M1502,510h30v54h-30z"/>
-            <path fill="#070f11" d="M0,830 C260,770 520,810 760,790 C1040,760 1300,820 1600,770 V900 H0Z"/>
+            <!-- 手前のビル -->
+            <path fill="#11282a" d="M-10,600h130V900h-130z M130,540h90V900h-90z M230,590h130V900h-130z M370,520h90V900h-90z M470,580h140V900h-140z M620,500h110V900h-110z M740,560h80V900h-80z M830,470h120V900h-120z M960,540h90V900h-90z M1060,500h110V900h-110z M1400,560h90V900h-90z M1500,400h110V900h-110z M672,500V430h5v70z M888,470V392h5v78z M1552,400V316h5v84z"/>
+            <path fill="#d9e3a8" d="M858,486h8v8h-8zM872,522h8v8h-8zM900,522h8v8h-8zM844,540h8v8h-8zM858,540h8v8h-8zM973,556h8v8h-8zM1001,556h8v8h-8zM1076,516h8v8h-8zM1076,534h8v8h-8zM1090,534h8v8h-8zM1118,534h8v8h-8zM1132,534h8v8h-8zM1146,534h8v8h-8zM1076,552h8v8h-8zM1090,552h8v8h-8zM1104,552h8v8h-8zM1132,552h8v8h-8zM1413,576h8v8h-8zM1441,576h8v8h-8zM1530,434h8v8h-8zM1572,434h8v8h-8zM1586,434h8v8h-8zM1558,470h8v8h-8zM1530,524h8v8h-8z"/><path fill="#f0b45c" d="M844,486h8v8h-8zM900,486h8v8h-8zM858,504h8v8h-8zM1132,516h8v8h-8zM1090,588h8v8h-8zM1104,588h8v8h-8zM1572,506h8v8h-8zM1544,524h8v8h-8zM1586,542h8v8h-8z"/>
+            <!-- 航空障害灯 -->
+            <g fill="#ff5a48"><circle cx="320" cy="310" r="4"/><circle cx="720" cy="262" r="4"/><circle cx="1510" cy="370" r="4"/><circle cx="674" cy="430" r="5"/><circle cx="890" cy="392" r="5"/><circle cx="1554" cy="316" r="5"/></g>
+            <path fill="#070f11" d="M-10,740h180V900h-180z M170,690h120V900h-120z M290,750h200V900h-200z M490,700h130V900h-130z M620,760h170V900h-170z M790,670h130V900h-130z M920,730h160V900h-160z M1080,680h120V900h-120z M1200,740h190V900h-190z M1390,690h110V900h-110z M1500,640h110V900h-110z"/>
         </svg>
         <!-- Star Rising：夜明けの山なみから、昇る星とともに飛び立つドラゴン -->
         <svg class="scene scene-sr" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
             <defs>
+                <path id="wing" d="M5,-36 C30,-42 56,-70 84,-92 L87,-108 L95,-92 C138,-88 180,-58 206,-4 C184,-20 162,-19 146,-7 C151,16 147,38 136,62 C126,36 110,23 92,23 C91,47 83,68 66,88 C60,60 44,42 8,36 Z"/>
+                <g id="dragon">
+                    <use href="#wing"/>
+                    <use href="#wing" transform="scale(-1 1)"/>
+                    <path d="M0,-142 C5,-137 7,-128 10,-119 C15,-114 21,-104 23,-92 C18,-99 13,-103 8,-104 C6,-90 8,-74 11,-58 C18,-40 17,-8 12,16 L24,40 L18,58 L14,44 L8,40 C7,72 12,96 20,116 C30,142 20,168 -4,184 L-2,200 L-26,192 L-14,170 C6,160 12,142 4,122 C-6,98 -9,72 -8,40 L-14,44 L-18,58 L-24,40 L-12,16 C-17,-8 -18,-40 -11,-58 C-8,-74 -6,-90 -8,-104 C-13,-103 -18,-99 -23,-92 C-21,-104 -15,-114 -10,-119 C-7,-128 -5,-137 0,-142 Z"/>
+                </g>
                 <linearGradient id="sr-sky" x2="0" y2="1"><stop stop-color="#16256b"/><stop offset=".42" stop-color="#4a5fb8"/><stop offset=".66" stop-color="#e58f9b"/><stop offset=".82" stop-color="#ffd09a"/></linearGradient>
                 <linearGradient id="sr-trail" x2="0" y2="1"><stop stop-color="#fff8dc"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></linearGradient>
                 <radialGradient id="sr-glow"><stop stop-color="#fff8dc" stop-opacity=".85"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
@@ -55,7 +71,7 @@
             <path fill="#a77fae" d="M0,640 L140,560 L260,620 L430,480 L560,590 L700,530 L860,640 L1010,540 L1150,630 L1330,500 L1470,610 L1600,540 V900 H0Z"/>
             <path fill="#ffe3cf" d="M430,480 L486,528 L452,520 L432,546 L404,502Z M1330,500 L1388,546 L1352,538 L1330,566 L1300,522Z M1010,540 L1048,572 L1020,568 L1004,584 L984,560Z"/>
             <path fill="#7566a6" d="M0,690 C120,640 220,690 340,664 C480,630 560,690 720,670 C880,640 980,700 1120,670 C1280,634 1420,694 1600,650 V800 H0Z"/>
-            <use href="#dragon" class="fly" fill="#17205a" transform="translate(1285 420) rotate(28) scale(1.25)"/>
+            <use href="#dragon" fill="#17205a" transform="translate(1285 420) rotate(28) scale(1.25)"/>
             <path fill="#3d4a94" d="M0,700 L150,630 L300,680 L480,620 L640,730 L820,700 L1000,780 L1180,690 L1340,770 L1500,700 L1600,750 V900 H0Z"/>
             <path fill="#1b2560" d="M0,790 L200,730 L380,780 L620,730 L860,830 L1080,770 L1300,840 L1480,780 L1600,820 V900 H0Z"/>
         </svg>
@@ -113,8 +129,8 @@
     </footer>
 
     <script src="../common/site.js?v=1"></script>
-    <script src="data.js?v=2"></script>
-    <script src="parts.js?v=1"></script>
-    <script src="alterWorld.js?v=2"></script>
+    <script src="data.js?v=3"></script>
+    <script src="parts.js?v=3"></script>
+    <script src="alterWorld.js?v=3"></script>
 </body>
 </html>

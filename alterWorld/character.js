@@ -24,14 +24,15 @@
         ...[['種族', c.race], ['所属', c.org]].filter(f => f[1]),
         ...(c.profile || []).map(p => [p.title, p.text]),
     ];
-    $('sheet').append(
+    $('sheet').append(...[
         portrait(c),
         el('div', 'sheet-main',
             el('h1', '', c.name),
             c.kana ? el('p', 'kana', c.kana) : null,
             body('p', c.text),
             facts.length ? el('dl', 'facts', ...facts.map(([k, v]) => el('div', '', el('dt', '', k), body('dd', v)))) : null,
-            ...(c.detail || []).map(d => el('section', '', el('h2', '', d.title), body('p', d.text)))));
+            ...(c.detail || []).map(d => el('section', '', el('h2', '', d.title), body('p', d.text)))),
+    ].filter(Boolean));
 
     // 前後のキャラクターへのリンク
     const link = (other, className, label) => {

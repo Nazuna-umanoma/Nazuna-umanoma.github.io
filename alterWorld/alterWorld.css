@@ -1,7 +1,7 @@
 /* alterWorld.css - AW設定資料集（このページだけの独立した見た目）
    配色は <html data-work="en / sr"> で切り替わります。 */
 
-/* End Night：月明かりだけの夜 */
+/* End Night：月夜のビル街 */
 :root {
     color-scheme: dark;
     --bg: #070f11;
@@ -11,8 +11,6 @@
     --line: #2f4a49;
     --accent: #d9e3a8;        /* 月 */
     --on-accent: #0b1517;
-    --plate: #1b3a3a;         /* 仮画像の地 */
-    --plate-ink: #070f11;
     --latin: 'Pirata One', 'Zen Antique', serif;
 }
 /* Star Rising：夜明け */
@@ -25,8 +23,6 @@
     --line: #e3bfb4;
     --accent: #2f41a0;
     --on-accent: #ffffff;
-    --plate: #eda59f;
-    --plate-ink: #2a3681;
     --latin: 'Almendra', 'Zen Antique', serif;
 }
 
@@ -43,7 +39,6 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; padding: 0; }
 h1, h2, h3, .groups dt { font-family: 'Zen Antique', 'Yu Mincho', serif; font-weight: 400; line-height: 1.4; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.defs { position: absolute; }
 
 /* ---------- 扉絵 ---------- */
 .hero {
@@ -155,7 +150,7 @@ h3 { font-size: 1.4rem; }
 
 .characters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 48px 32px; }
 /* 詳細ボタンは、紹介文の長さが違っても下でそろう */
-.characters article { display: flex; flex-direction: column; scroll-margin-top: 24px; }
+.characters article { display: flex; flex-direction: column; padding-top: 20px; border-top: 2px solid var(--accent); scroll-margin-top: 24px; }
 .characters .text { margin-bottom: 18px; }
 .btn {
     align-self: flex-start;
@@ -167,9 +162,8 @@ h3 { font-size: 1.4rem; }
     text-decoration: none;
 }
 .btn:hover { background: var(--ink); color: var(--bg); }
-.portrait { aspect-ratio: 4 / 5; margin-bottom: 18px; overflow: hidden; background: var(--plate); }
-.portrait img, .portrait svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portrait svg { fill: var(--plate-ink); }
+.portrait { aspect-ratio: 4 / 5; margin-bottom: 18px; overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .characters h3 { font-size: 1.6rem; }
 .kana { font-size: 0.95rem; color: var(--sub); }
 .facts { margin-top: 8px; }
@@ -194,7 +188,7 @@ h3 { font-size: 1.4rem; }
     padding-block: clamp(28px, 5vw, 64px);
 }
 .sheet .portrait { position: sticky; top: 92px; max-height: calc(100svh - 124px); width: 100%; margin: 0; }
-.sheet-main:only-child { grid-column: 1 / -1; }
+.sheet-main:only-child { grid-column: 1 / -1; width: 100%; max-width: 780px; } /* 画像がないとき */
 .sheet h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); overflow-wrap: anywhere; }
 .sheet h1 + .text, .sheet .kana + .text { margin-top: 18px; font-size: 1.125rem; }
 .sheet .facts { margin-top: 28px; border-top: 1px solid var(--line); }
