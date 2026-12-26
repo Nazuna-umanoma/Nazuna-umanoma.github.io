@@ -1,138 +1,217 @@
 /* hobby.css - 好きなもの紹介ページのスタイル
-   ページ全体の差し色（ヘッダーの下線・タイトル・ボタン）はトップページと同じ赤。
-   各カードは項目ごとに色を変えている（下の「項目ごとの色」）。
-   共通部分（ヘッダー・カード・ボタン・フッターなど）は ../common/common.css にあり、
-   ここには差し色と開け閉めできるカードの見た目を書いています。 */
-
-:root {
-    --red: #e50914;
-    --red-text: var(--red);   /* 文字に使う赤（ダークモードでは明るくする） */
-
-    /* 共通部分の差し色（common.css の説明を参照） */
-    --accent: var(--red);
-    --accent-heading: var(--red);
-    --header-hover: #ff6b72;  /* ヘッダーは常に黒地なので両モード共通 */
-    --hero-color: var(--red-text);
-    --hero-spacing: 0.05em;
-    --badge-bg: var(--black-fill);
-    --btn-primary: var(--red);
-    --btn-primary-hover: var(--black-fill);
-    --ghost-border: #bbbbbb;
-    --ghost-hover: var(--red-text);
-    --focus-ring: var(--red);
-}
+   見た目の土台（色・背景・ヘッダーの壁・箇条書き・フッター・ダークモード）はトップページの ../style.css を
+   そのまま使い、ここにはこのページだけの部品を書いています。 */
 
 /* 項目ごとの色
-     --item-text  見出し・小見出し・「＋」の文字色（カードの背景に対して 4.5:1 以上）
-     --item-bar   カードの左の線（2色並べるときはグラデーションにする） */
+     --item       見出しの装甲と箇条書きのランプの色（白い文字をのせるので 4.5:1 以上。両モード共通）
+     --item-text  本文の小見出しの文字色（パネルの面に対して 4.5:1 以上。ダークモードは末尾） */
 .hobby {
-    --item-text: var(--red-text);
-    --item-bar: linear-gradient(var(--red), var(--red));
+    --item: var(--red);
+    --item-lamp: var(--red);
+    --item-text: #c00a17;
 }
 .hobby-roselia {   /* Roselia の青 */
+    --item: #3344aa;
+    --item-lamp: #3344aa;
     --item-text: #3344aa;
-    --item-bar: linear-gradient(#3344aa, #3344aa);
 }
 .hobby-lisayuki {  /* 今井リサのオレンジ赤 → 湊友希那の紫 */
+    --item: linear-gradient(90deg, #cf2000, #881188);
+    --item-lamp: #881188;
     --item-text: #881188;
-    --item-bar: linear-gradient(#dd2200, #881188);
 }
 .hobby-keiba {     /* 芝の緑 */
+    --item: #2e7d32;
+    --item-lamp: #2e7d32;
     --item-text: #2e7d32;
-    --item-bar: linear-gradient(#2e7d32, #2e7d32);
 }
 
-/* すべて開く／閉じるボタン */
-.toggle-all {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin: 10px 0 14px;
+/* ---------- ヘッダー ---------- */
+.hobby-head {
+    position: relative;
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 24px 62px;
 }
-.toggle-all[hidden] { display: none; }
-.toggle-all .btn {
-    padding: 6px 16px;
-    font-size: 0.9rem;
+.home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
 }
-
-/* 開け閉めできるカード（<details>）
-   左の線は common.css の border-left の代わりに背景で描く（グラデーションを使えるようにするため） */
-.hobby {
+.home-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.header :focus-visible { outline-color: #ffffff; }
+/* アイコンの周りは、トップと同じ赤いネオン管 */
+.home-link img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 4px solid var(--night);
+    outline: 2px solid #d8323e;
+    box-shadow: 0 0 14px 4px rgb(200 16 32 / 0.55);
+}
+.header .hero { margin-top: 44px; }
+.header .hero h1 { font-size: clamp(2.1rem, 7vw, 3.8rem); }
+.header .hero p {
+    display: block;
+    margin: 14px 0 0;
     padding: 0;
-    border-left: 1px solid var(--border);
-    background: var(--item-bar) left top / 4px 100% no-repeat, var(--bg-card);
-    background-origin: border-box;
+    font: inherit;
+    background: none;
+    clip-path: none;
+}
+
+/* ---------- 本文 ---------- */
+/* 全部閉じていて中身が短いときも、フッターを画面の下端に置く */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.container { flex: 1; width: 100%; max-width: 940px; padding-top: 32px; }
+
+/* ボタン：斜めに切ったスイッチ */
+.toggle-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+.toggle-all[hidden] { display: none; }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 28px;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(100deg, var(--red) 50%, var(--hatch) 50%) 100% 0 / 220% 100%;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    cursor: pointer;
+    transition: background-position 0.3s ease-out;
+}
+.btn:hover, .btn:focus-visible { background-position: 0 0; }
+.btn:focus-visible { outline-color: #ffffff; outline-offset: -6px; }
+.btn:active { transform: translateY(3px); }
+.btn-area { display: flex; justify-content: center; margin-top: 44px; }
+.btn-area .btn { min-height: 58px; padding-inline: 48px; }
+
+/* 開け閉めできる装甲パネル（<details>） */
+.hobby {
+    margin-bottom: 16px;
+    background: var(--line);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    scroll-margin-top: 16px;
 }
 .hobby summary {
+    position: relative;
+    z-index: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 12px;
-    padding: 18px 48px 18px 24px;
+    gap: 2px 18px;
+    padding: 22px 92px 22px 28px;
+    color: #ffffff;
+    background: var(--hatch);
     cursor: pointer;
-    position: relative;
     list-style: none;          /* ブラウザ標準の三角を消す */
 }
 .hobby summary::-webkit-details-marker { display: none; }
-
-/* 右端の「＋」：開くと「−」になる */
-.hobby summary::after {
-    content: "+";
+.hobby summary:focus-visible { outline-color: #ffffff; outline-offset: -7px; }
+/* 右端の色つき装甲。カーソルを乗せるか開くと、見出し全体に広がる */
+.hobby summary::before {
+    content: '';
     position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.6rem;
-    line-height: 1;
-    color: var(--item-text);
+    z-index: -1;
+    inset: 0;
+    background: var(--item);
+    clip-path: polygon(calc(100% - 54px) 0, 100% 0, 100% 100%, calc(100% - 78px) 100%);
+    transition: clip-path 0.3s ease-out;
 }
-.hobby[open] summary::after { content: "−"; }
-.hobby summary:hover .hobby-title { color: var(--item-text); }
+.hobby summary:hover::before, .hobby[open] summary::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+/* 右端の「＋」：開くと回って「−」になる */
+.hobby summary::after {
+    content: '';
+    position: absolute;
+    right: 24px;
+    top: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    background:
+        linear-gradient(#ffffff, #ffffff) center / 100% 4px no-repeat,
+        linear-gradient(#ffffff, #ffffff) center / 4px 100% no-repeat;
+    transition: transform 0.3s ease-out, background-size 0.3s ease-out;
+}
+.hobby[open] summary::after { transform: rotate(180deg); background-size: 100% 4px, 4px 0; }
 
 .hobby-title {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: var(--heading);
-    transition: color 0.2s;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+    font-weight: 900;
+    line-height: 1.4;
 }
-.hobby[open] .hobby-title { color: var(--item-text); }
-.hobby-lead {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-}
+.hobby-lead { font-size: 0.95rem; }
 
 .hobby-body {
-    padding: 4px 20px 20px 24px;
-    border-top: 1px solid var(--border);
+    position: relative;
+    margin: 0 2px 2px;
+    padding: 24px 28px 28px;
+    background: var(--panel);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
 }
 .hobby-body h3 {
-    margin: 18px 0 6px;
-    font-size: 1.05rem;
+    margin: 28px 0 8px;
+    font-size: 1.12rem;
+    line-height: 1.5;
     color: var(--item-text);
 }
-.hobby-body p { margin: 0 0 8px; }
-.hobby-body ul {
-    margin: 0 0 8px;
-    padding-left: 1.5em;
+.hobby-body h3:first-child { margin-top: 0; }
+.hobby-body p { margin: 0 0 10px; }
+.hobby-body ul { margin-bottom: 14px; }
+.hobby-body li { padding-block: 3px; font-weight: 700; }
+.hobby-body li::before { top: calc(0.875em - 2px); background: var(--item-lamp); }
+.hobby-body ul p { padding-left: 24px; }
+
+/* 開いたとき：光が上から下へ1回走り、箇条書きのランプが順に灯る（scan と lamp は ../style.css） */
+.hobby-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent calc(100% - 3px), var(--item-lamp) calc(100% - 3px));
+    transform: translateY(-101%);
+    pointer-events: none;
+}
+.hobby[open] .hobby-body::after { animation: scan 0.8s 0.1s ease-in-out; }
+.hobby[open] li::before { animation: lamp 0.3s calc(0.2s + var(--i, 0) * 0.1s) both; }
+
+.hobby::details-content { display: flow-root; } /* 下辺の縁の線を残す */
+/* 対応ブラウザでは、扉のようになめらかに開け閉めする（非対応ならすぐ開く） */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .hobby { interpolate-size: allow-keywords; }
+    .hobby::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 0.35s ease-out, content-visibility 0.35s allow-discrete;
+    }
+    .hobby[open]::details-content { block-size: auto; }
 }
 
-/* ダークモード：文字や線に使う色を明るくする（暗い背景に対して文字 4.5:1 以上、線 3:1 以上） */
+@media (max-width: 600px) {
+    .hobby-head { padding: 20px 16px 48px; }
+    .header .hero { margin-top: 32px; }
+    .container { padding-top: 24px; }
+    .toggle-all .btn { flex: 1; padding-inline: 16px; }
+    .hobby summary { padding: 18px 76px 18px 18px; }
+    .hobby summary::before { clip-path: polygon(calc(100% - 46px) 0, 100% 0, 100% 100%, calc(100% - 66px) 100%); }
+    .hobby summary::after { right: 18px; }
+    .hobby-body { padding: 20px 16px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hobby::details-content { transition: none; }
+}
+
+/* ダークモード：小見出しとランプを明るい色にする */
 @media (prefers-color-scheme: dark) {
-    :root {
-        --red-text: #ff6b72;
-        --ghost-border: #5a5a5f;
-        --focus-ring: #ff6b72;
-    }
-    .hobby-roselia {
-        --item-text: #8f9bf0;
-        --item-bar: linear-gradient(#6f7fe0, #6f7fe0);
-    }
-    .hobby-lisayuki {
-        --item-text: #d77fd7;
-        --item-bar: linear-gradient(#ff5533, #c060d0);
-    }
-    .hobby-keiba {
-        --item-text: #7cc47f;
-        --item-bar: linear-gradient(#5cb860, #5cb860);
-    }
+    .hobby { --item-text: #ff737b; }
+    .hobby-roselia { --item-lamp: #6f7fe0; --item-text: #98a4f5; }
+    .hobby-lisayuki { --item-lamp: #c060d0; --item-text: #df8fdf; }
+    .hobby-keiba { --item-lamp: #5cb860; --item-text: #7cc47f; }
 }

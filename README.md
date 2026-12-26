@@ -12,12 +12,13 @@ GitHub Pages で `main` ブランチがそのまま公開されます（https://
 github.io/
 ├── index.html            トップ（プロフィール）
 ├── style.css             トップのスタイル
-├── script.js             トップの処理（最終更新日の表示、「何が好きー？」ボタン、オープニングの終了、起動の動き、シャッターを閉じる動き）
+├── script.js             トップの処理（最終更新日の表示、「何が好きー？」ボタン、オープニングの終了、起動の動き）
 ├── nazuna.webp           プロフィール画像（全ページのヘッダーでも使用）
 ├── 404.html              存在しない URL を開いたときのページ
 ├── common/               全ページ・複数ページで共通のファイル
 │   ├── common.css        作品ページ共通のスタイル（ヘッダー・カード・ボタン・フッター・ダークモード）
 │   ├── loading.js / loading.css  全ページ共通の「Now Loading......」画面（表示時間は loading.js の先頭）
+│   ├── shutter.js        リンクを押すとシャッターを閉じてから移動する動き（トップと hobby/ で使用）
 │   ├── site.js           全ページ共通の処理（著作権表示の年を今年にする）
 │   └── songs.js          Roselia のオリジナル曲一覧（曲選出とライブデータベースで共通）
 ├── shindan/              推しCP診断（index.html → quiz.html → result.html）
@@ -27,7 +28,7 @@ github.io/
 ├── angya/                全国行脚（トップからのリンクはまだ閉じている）
 ├── gallery/              写真ギャラリー（PhotoSwipe を vendor/ に同梱）
 ├── plot/                 プロット帳（小説のプロットを練るアプリ。入力はブラウザにだけ保存）
-├── hobby/                好きなもの紹介（トップの「詳しくはこちら」から。中身は index.html に直接書く）
+├── hobby/                好きなもの紹介（トップの「詳しくはこちら」から。中身は index.html に直接書く。見た目の土台はトップの style.css）
 ├── scripts/
 │   ├── prepare_photos.py 写真ギャラリー用の画像の前処理
 │   ├── check_data.mjs    データの書き間違いの検査
