@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja" data-work="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 未完のあいだは検索結果に出さない。公開するときはこの1行を消す -->
+    <meta name="robots" content="noindex">
+    <title>AW設定資料集 | 凪不凪</title>
+    <link rel="stylesheet" href="../common/loading.css?v=1">
+    <script src="../common/loading.js?v=1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&amp;family=Pirata+One&amp;family=Zen+Antique&amp;family=Zen+Old+Mincho:wght@400;700&amp;display=swap">
+    <!-- このページは他のページから独立した見た目なので、common.css は読み込まない -->
+    <link rel="stylesheet" href="alterWorld.css?v=2">
+</head>
+<body>
+    <header class="hero" id="top">
+        <!-- End Night：電線の走る現代の夜に、月を背にしたドラゴン -->
+        <svg class="scene scene-en" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="en-sky" x2="0" y2="1"><stop stop-color="#050b0d"/><stop offset="1" stop-color="#2c5450"/></linearGradient>
+                <radialGradient id="en-glow"><stop offset=".45" stop-color="#d9e3a8" stop-opacity=".42"/><stop offset="1" stop-color="#d9e3a8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="en-moon" x2="1" y2="1"><stop stop-color="#f3f6d6"/><stop offset="1" stop-color="#b9c98c"/></linearGradient>
+            </defs>
+            <path fill="url(#en-sky)" d="M0,0H1600V900H0Z"/>
+            <circle cx="1310" cy="330" r="470" fill="url(#en-glow)"/>
+            <circle cx="1310" cy="330" r="236" fill="url(#en-moon)"/>
+            <g fill="#a3b47c" opacity=".5"><ellipse cx="1230" cy="240" rx="46" ry="38"/><ellipse cx="1400" cy="440" rx="58" ry="44"/><ellipse cx="1420" cy="230" rx="24" ry="20"/><ellipse cx="1210" cy="430" rx="30" ry="24"/></g>
+            <path fill="#1f403f" d="M0,690 L160,600 L250,640 L420,520 L520,590 L640,540 L800,650 L960,560 L1090,630 L1240,540 L1380,630 L1500,570 L1600,620 V900 H0Z"/>
+            <path fill="#142c2d" d="M0,760 C200,690 380,740 560,710 C800,670 980,740 1180,700 C1340,670 1480,700 1600,680 V900 H0Z"/>
+            <use href="#dragon" class="fly" fill="#060d0f" transform="translate(1310 335) rotate(-14) scale(1.3)"/>
+            <!-- 電柱と電線 -->
+            <g fill="none" stroke="#04090a">
+                <path stroke-width="3" d="M-20,560 Q340,680 700,596 M-20,590 Q340,700 700,612 M700,596 Q830,640 960,556 M700,612 Q830,654 960,578 M960,556 Q1190,650 1490,440 M960,578 Q1190,676 1490,484 M1490,440 Q1560,430 1620,400 M1490,484 Q1560,474 1620,448"/>
+                <path stroke-width="6" d="M700,580V780 M682,596H718 M686,612H714"/>
+                <path stroke-width="10" d="M960,534V800 M932,556H988 M938,578H982"/>
+                <path stroke-width="18" d="M1490,400V880 M1436,440H1544 M1446,484H1534"/>
+            </g>
+            <path fill="#04090a" d="M1502,510h30v54h-30z"/>
+            <path fill="#070f11" d="M0,830 C260,770 520,810 760,790 C1040,760 1300,820 1600,770 V900 H0Z"/>
+        </svg>
+        <!-- Star Rising：夜明けの山なみから、昇る星とともに飛び立つドラゴン -->
+        <svg class="scene scene-sr" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="sr-sky" x2="0" y2="1"><stop stop-color="#16256b"/><stop offset=".42" stop-color="#4a5fb8"/><stop offset=".66" stop-color="#e58f9b"/><stop offset=".82" stop-color="#ffd09a"/></linearGradient>
+                <linearGradient id="sr-trail" x2="0" y2="1"><stop stop-color="#fff8dc"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></linearGradient>
+                <radialGradient id="sr-glow"><stop stop-color="#fff8dc" stop-opacity=".85"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path fill="url(#sr-sky)" d="M0,0H1600V900H0Z"/>
+            <g fill="#ffffff"><circle cx="260" cy="190" r="2"/><circle cx="380" cy="60" r="3"/><circle cx="520" cy="150" r="2"/><circle cx="650" cy="80" r="2.5"/><circle cx="760" cy="210" r="2"/><circle cx="880" cy="50" r="3"/><circle cx="980" cy="160" r="2"/><circle cx="1100" cy="70" r="2.5"/><circle cx="1180" cy="190" r="2"/><circle cx="1270" cy="50" r="2"/><circle cx="1540" cy="90" r="3"/><circle cx="1570" cy="240" r="2"/><circle cx="160" cy="300" r="2"/><circle cx="450" cy="270" r="2"/></g>
+            <path fill="url(#sr-trail)" d="M1424,150 C1436,340 1400,520 1300,680 C1372,520 1408,340 1416,150Z"/>
+            <circle cx="1420" cy="146" r="130" fill="url(#sr-glow)"/>
+            <path fill="#fffdf0" d="M1420,60 Q1426,140 1482,146 Q1426,152 1420,232 Q1414,152 1358,146 Q1414,140 1420,60Z"/>
+            <path fill="#a77fae" d="M0,640 L140,560 L260,620 L430,480 L560,590 L700,530 L860,640 L1010,540 L1150,630 L1330,500 L1470,610 L1600,540 V900 H0Z"/>
+            <path fill="#ffe3cf" d="M430,480 L486,528 L452,520 L432,546 L404,502Z M1330,500 L1388,546 L1352,538 L1330,566 L1300,522Z M1010,540 L1048,572 L1020,568 L1004,584 L984,560Z"/>
+            <path fill="#7566a6" d="M0,690 C120,640 220,690 340,664 C480,630 560,690 720,670 C880,640 980,700 1120,670 C1280,634 1420,694 1600,650 V800 H0Z"/>
+            <use href="#dragon" class="fly" fill="#17205a" transform="translate(1285 420) rotate(28) scale(1.25)"/>
+            <path fill="#3d4a94" d="M0,700 L150,630 L300,680 L480,620 L640,730 L820,700 L1000,780 L1180,690 L1340,770 L1500,700 L1600,750 V900 H0Z"/>
+            <path fill="#1b2560" d="M0,790 L200,730 L380,780 L620,730 L860,830 L1080,770 L1300,840 L1480,780 L1600,820 V900 H0Z"/>
+        </svg>
+
+        <a href="../index.html" class="home-link">凪不凪のプロフィールへ</a>
+        <div class="hero-text">
+            <h1>Alter World</h1>
+            <p class="work-title" id="work-title" lang="en">End Night</p>
+            <p class="work-lead" id="work-lead"></p>
+        </div>
+    </header>
+
+    <!-- 作品の選択と、ページ内の移動（スクロールしても上に残る） -->
+    <div class="bar">
+        <div class="switch" role="group" aria-label="表示する作品">
+            <button type="button" data-pick="en" aria-pressed="true" lang="en">End Night</button>
+            <button type="button" data-pick="sr" aria-pressed="false" lang="en">Star Rising</button>
+        </div>
+        <nav class="jump" aria-label="ページ内の移動">
+            <a href="#world">世界観</a>
+            <a href="#timeline">年表</a>
+            <a href="#characters">キャラクター</a>
+            <a href="#groups">種族・組織</a>
+        </nav>
+    </div>
+
+    <!-- 中身は data.js に書く（alterWorld.js がここに並べる） -->
+    <main>
+        <noscript><p class="notice">このページを見るには JavaScript を有効にしてください。</p></noscript>
+        <p class="notice" id="notice" hidden></p>
+        <section id="world">
+            <h2>世界観</h2>
+            <div class="world" id="world-body"></div>
+        </section>
+        <section id="timeline">
+            <h2>年表</h2>
+            <ol class="timeline" id="timeline-body"></ol>
+        </section>
+        <section id="characters">
+            <h2>キャラクター</h2>
+            <div class="characters" id="characters-body"></div>
+        </section>
+        <section id="groups">
+            <h2>種族・組織</h2>
+            <div class="groups">
+                <div><h3>種族</h3><dl id="races-body"></dl></div>
+                <div><h3>組織</h3><dl id="orgs-body"></dl></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../index.html">プロフィールに戻る</a>
+        <p>&copy; <span class="copyright-year">2026</span> 凪不凪（ナズナ）. All rights reserved.</p>
+    </footer>
+
+    <script src="../common/site.js?v=1"></script>
+    <script src="data.js?v=2"></script>
+    <script src="parts.js?v=1"></script>
+    <script src="alterWorld.js?v=2"></script>
+</body>
+</html>
