@@ -1,0 +1,75 @@
+/* loading.css - ページを開いた直後の「Now Loading......」画面（全ページ共通）
+   格納庫のシャッターが閉じた状態から始まり、読み込みが終わると上下に開きます。
+   表示する時間は loading.js で決めています。 */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    color: #ffffff;
+    animation: loading-failsafe 0s 6s forwards; /* 万一 JavaScript が途中で止まっても、6秒で必ず消える */
+}
+@keyframes loading-failsafe { to { visibility: hidden; } }
+
+/* 上下のシャッター */
+.loading-door {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: calc(50% + 0.5px);
+    background: repeating-linear-gradient(#120a26 0 58px, #241640 58px 60px);
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.loading-door:first-child { top: 0; }
+.loading-door:nth-child(2) { bottom: 0; }
+/* 合わせ目の警告ストライプ */
+.loading-door::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: repeating-linear-gradient(-45deg, #ffc21a 0 14px, #17151f 14px 28px);
+}
+.loading-door:first-child::after { bottom: 0; }
+.loading-door:nth-child(2)::after { top: 0; background: repeating-linear-gradient(225deg, #ffc21a 0 14px, #17151f 14px 28px); } /* 上下で矢羽根の形になる */
+
+/* 中央の表示板 */
+.loading-plate {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 44px;
+    background: #d90d1a;
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    font: 700 clamp(1.15rem, 5vw, 1.8rem)/1.4 Consolas, Menlo, 'Courier New', monospace;
+    white-space: nowrap;
+    transition: opacity 0.12s;
+}
+/* 6つの点が左から順に灯る */
+.loading-plate span { animation: loading-dot 1.2s infinite both; }
+.loading-plate span:nth-child(2) { animation-delay: 0.1s; }
+.loading-plate span:nth-child(3) { animation-delay: 0.2s; }
+.loading-plate span:nth-child(4) { animation-delay: 0.3s; }
+.loading-plate span:nth-child(5) { animation-delay: 0.4s; }
+.loading-plate span:nth-child(6) { animation-delay: 0.5s; }
+@keyframes loading-dot {
+    0% { opacity: 0.2; }
+    15%, 75% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* 読み込み完了：シャッターが開く */
+#loading.is-open { pointer-events: none; }
+#loading.is-open .loading-plate { opacity: 0; }
+#loading.is-open .loading-door:first-child { transform: translateY(-101%); }
+#loading.is-open .loading-door:nth-child(2) { transform: translateY(101%); }
+
+/* 「動きを減らす」設定の閲覧者には、動かさずに表示して消すだけにする */
+@media (prefers-reduced-motion: reduce) {
+    .loading-door, .loading-plate { transition: none; }
+    .loading-plate span { animation: none; }
+}
+@media print { #loading { display: none; } }

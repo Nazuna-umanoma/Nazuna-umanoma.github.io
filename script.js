@@ -39,3 +39,19 @@ button.className = 'like-btn'; // 見た目は style.css の .like-btn
 button.innerText = '何が好きー？';
 button.onclick = () => alert('リサゆきが好き。お前もリサゆき推しにならないか？');
 document.body.appendChild(button);
+
+// オープニング（style.css の .intro）を終わらせる
+// 最後まで再生されたとき、またはクリック・スクロール・キー操作で飛ばしたとき
+(() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('intro')) return;
+    const skipEvents = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
+    function finish() {
+        root.classList.remove('intro');
+        skipEvents.forEach(type => window.removeEventListener(type, finish));
+    }
+    skipEvents.forEach(type => window.addEventListener(type, finish, { passive: true }));
+    document.addEventListener('animationend', e => {
+        if (e.animationName === 'intro-page') finish();
+    });
+})();

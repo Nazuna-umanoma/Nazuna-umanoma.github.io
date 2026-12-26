@@ -1,208 +1,378 @@
 /* style.css - トップページ（index.html）のスタイル
-   色は :root の変数にまとめています。作品ページ（shindan など）も同じ配色です。 */
+   テーマ：サイバーパンク × メカ。ライトは白い装甲、ダークは夜の格納庫。
+   色は :root の変数にまとめています（ダークモードの色はファイル末尾）。
+   サイトを開いた最初だけの演出は「オープニング」のところにあります。 */
 
 :root {
-    --bg: #ffffff;
-    --bg-card: #fafafa;
-    --red: #e50914;
-    --red-dark: #a8060f;
-    --black: #111111;
-    --violet: #7c3aed;
-    --violet-dark: #5b21b6;
-    --text: #1a1a1a;
-    --text-muted: #666666;
-    --text-sub: #555555;   /* 「誰やねん」の本文 */
-    --border: #e2e2e2;
-    --heading: #111111;     /* 見出しの文字（--black はヘッダーなどの黒い背景用） */
-    --red-text: var(--red); /* 文字に使う赤（ダークモードでは明るくする） */
-    --black-fill: #111111;  /* 黒で塗る部品（作品集ボタンのホバー。ダークモードでは灰色） */
-    --focus-ring: var(--red); /* キーボード操作時のフォーカス枠 */
+    color-scheme: light;
+    --bg: #e4e6ec;          /* ページの背景 */
+    --seam: #d6d9e2;        /* 背景の装甲の継ぎ目 */
+    --panel: #ffffff;       /* パネルの面 */
+    --line: #a9afbf;        /* パネルの縁 */
+    --text: #17151f;
+    --text-sub: #45434f;    /* 補足の文字 */
+    --red: #d90d1a;         /* 塗りの赤（白文字をのせる） */
+    --red-text: #c00a17;    /* 文字に使う赤 */
+    --violet: #6a2bd9;      /* SNS のボタン */
+    --hatch: #201c30;       /* 作品集のボタン */
+    --yellow: #ffc21a;      /* 警告色（飾りだけに使う） */
+    --night: #120a26;       /* ヘッダー・フッターの夜の色（両モード共通） */
+    --focus-ring: #17151f;
+    --cut: 18px;            /* 角の切り落としの大きさ */
+    --display: 'Chakra Petch', 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 /* キーボード操作時のフォーカス表示（Tab キーで移動したときだけ枠が出る） */
 :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
 }
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', Arial, sans-serif;
-    line-height: 1.6;
-    background-color: var(--bg);
+    font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, sans-serif;
+    line-height: 1.75;
     color: var(--text);
+    background:
+        linear-gradient(var(--seam) 2px, transparent 2px) 0 0 / 100% 240px,
+        linear-gradient(90deg, var(--seam) 2px, transparent 2px) 50% 0 / 320px 100%,
+        var(--bg);
 }
 
-/* ヘッダー */
+/* ---------- ヘッダー ---------- */
 .header {
-    background: var(--black);
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(var(--night) 0 58px, #21143c 58px 60px); /* Now Loading のシャッターと同じ模様 */
     color: #ffffff;
-    padding: 40px 20px;
-    text-align: center;
-    border-bottom: 3px solid var(--red);
 }
+/* 下端の警告ストライプ */
+.header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 14px;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #17151f 14px 28px);
+}
+.header-inner {
+    position: relative;
+    max-width: 1160px;
+    min-height: 500px;
+    margin: 0 auto;
+    padding: 0 24px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 40px;
+}
+.header-name { grid-area: 1 / 1; position: relative; z-index: 1; }
 .header h1 {
-    margin: 15px 0 5px;
-    font-size: 3rem;
-    letter-spacing: 0.05em;
-    color: #ffffff;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5.2vw, 4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    white-space: nowrap;
+    text-shadow: 0 3px 0 var(--night);
 }
 .header p {
-    margin: 0;
-    font-size: 1.2rem;
-    opacity: 0.9;
-    color: #b3b3b3;
+    display: inline-block;
+    margin: 18px 0 0;
+    padding: 2px 34px 2px 16px;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.5;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
 }
 
-.profile-photo {
-    width: 150px;
-    height: 150px;
+/* アイコン：黒い台座に、赤いネオン管（::before） */
+.emblem {
+    grid-area: 1 / 2;
+    position: relative;
+    width: 340px;
+    aspect-ratio: 1;
+    margin-right: 40px;
+    padding: 36px;
     border-radius: 50%;
-    border: 3px solid var(--red);
-    margin-bottom: 20px;
+    background: var(--night);
+}
+.emblem::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 4px solid #d8323e;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 1px rgb(200 16 32 / 0.6), 0 0 20px 3px rgb(200 16 32 / 0.35), inset 0 0 5px 1px rgb(200 16 32 / 0.6), inset 0 0 12px 1px rgb(200 16 32 / 0.3);
+}
+.profile-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
 }
 
-/* 本文の幅：最大幅を決めて左右に余白をとる（スマホでは余白を少し狭く） */
+/* ---------- オープニング ----------
+   サイトを開いた最初だけ：真っ暗 → ネオンだけ点滅して点灯 → アイコン → ページ全体。
+   index.html の <head> が html に .intro を付け、終わると script.js が外す。
+   Now Loading の画面（common/loading.js）が開くまでは、全部止めて待つ。
+   各行の2つ目の秒数が「始まるまでの時間」。 */
+.intro body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: #000000;
+    animation: intro-page 0.7s 2.7s ease-out both;
+}
+.intro .emblem {
+    z-index: 9001; /* 暗幕より手前 */
+    animation: intro-base 0.7s 2.7s ease-out both;
+}
+.intro .emblem::before { animation: neon-on 1s 0.8s step-end both; }
+.intro .profile-photo { animation: intro-icon 0.5s 2s ease-out both; }
+.intro.is-loading *, .intro.is-loading *::before, .intro.is-loading *::after { animation-play-state: paused; }
+.intro.is-loading #loading, .intro.is-loading #loading * { animation-play-state: running; }
+
+@keyframes intro-page { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-base { from { background-color: #000000; } }
+@keyframes intro-icon { from { opacity: 0; } }
+/* ジジジ……（点灯）：弱い光で細かく震え、一瞬消えかけてから点く。
+   速い点滅なので、光の刺激が強くならないよう、震えている間は暗いまま（0.45 以下）にしている */
+@keyframes neon-on {
+    0% { opacity: 0; }
+    6% { opacity: 0.35; }
+    11% { opacity: 0.08; }
+    17% { opacity: 0.42; }
+    22% { opacity: 0.1; }
+    30% { opacity: 0.3; }
+    35% { opacity: 0.06; }
+    41% { opacity: 0.45; }
+    47% { opacity: 0.12; }
+    53% { opacity: 0.38; }
+    59% { opacity: 0.04; }
+    86%, 100% { opacity: 1; }
+}
+
+/* ---------- 本文 ---------- */
 .container {
-    max-width: 1040px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 16px 24px 72px;
 }
+.container > section { margin-top: 56px; }
 
-/* カード（各SNS・作品集・誰やねん・好きなもの） */
-.about, .sns, .interest-section {
-    padding: 20px;
-    border: 1px solid var(--border);
-    margin: 20px 0;
-    border-radius: 5px;
-    background-color: var(--bg-card);
-}
-
-.about h2, .sns h2 {
-    margin: 0 0 20px;
-    color: var(--heading);
-    border-left: 4px solid var(--red);
-    padding-left: 10px;
-}
-.about h2 { font-size: 2rem; }
-
-.about p {
-    margin: 0;
-    font-size: 1.1rem;
-    color: var(--text-sub);
-    line-height: 1.8;
-}
-
-/* 箇条書き：行頭の点がカードからはみ出さないように字下げする */
-.about ul, .interest-section ul {
-    margin: 0.5em 0 0;
-    padding-left: 1.5em;
-}
-.about li, .interest-section li { color: var(--text); }
-
-/* SNS欄 */
-.sns-links {
+/* 見出し：斜めの赤い3本線 + 右へ伸びる線 */
+h2 {
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 22px;
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.3;
 }
+h2::before {
+    content: '';
+    flex: none;
+    width: 42px;
+    height: 26px;
+    background: linear-gradient(90deg, var(--red) 0 10px, transparent 0 14px, var(--red) 0 24px, transparent 0 28px, var(--red) 0 38px, transparent 0);
+    transform: skewX(-20deg);
+}
+h2::after {
+    content: '';
+    flex: 1;
+    min-width: 20px;
+    height: 10px;
+    border-top: 2px solid var(--line);
+    border-right: 26px solid var(--line);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 18px) 100%, calc(100% - 26px) 2px, 0 2px);
+}
+
+/* 角を切り落とした装甲パネル。外側が縁の色、::before が内側の面 */
+.about-panel, .interest-section {
+    position: relative;
+    z-index: 0;
+    padding: 26px 28px;
+    background: var(--line);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+.about-panel::before, .interest-section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    background: var(--panel);
+    clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
+}
+
+/* リンクボタン共通 */
+.sns-links, .section-links { display: grid; gap: 12px; }
+.sns-links { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.section-links { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.sns-links a, .section-link-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+}
+/* ボタンは角を切り落としているので、フォーカス枠は内側に出す */
+.sns-links a:focus-visible, .section-link-btn:focus-visible, .like-btn:focus-visible {
+    outline-color: #ffffff;
+    outline-offset: -6px;
+}
+
+/* SNS：斜めに切ったスイッチ */
 .sns-links a {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: var(--violet);
-    color: #ffffff;
-    text-decoration: none;
-    border: 1px solid var(--violet);
-    border-radius: 5px;
-    transition: background-color 0.3s, color 0.3s;
-}
-.sns-links a:hover {
-    background-color: var(--violet-dark);
-    border-color: var(--violet-dark);
-    color: #ffffff;
-}
-
-/* 作品集へのリンク */
-.section-links {
-    display: flex;
     justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin: 20px 0;
+    min-height: 52px;
+    padding: 8px 20px;
+    background: var(--violet);
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    transition: background-color 0.2s;
 }
+.sns-links a:hover { background: var(--red); }
+
+/* 作品集：ハッチ。カーソルを乗せると赤い扉が開く */
 .section-link-btn {
-    display: inline-block;
-    padding: 12px 24px;
-    background-color: var(--red);
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-    font-weight: 500;
+    z-index: 0;
+    min-height: 84px;
+    padding: 14px 58px 14px 22px;
+    font-size: 1.08rem;
+    background: var(--hatch);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.section-link-btn:hover {
-    background-color: var(--black-fill);
+.section-link-btn::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--red);
+    clip-path: polygon(calc(100% - 44px) 0, 100% 0, 100% 100%, calc(100% - 64px) 100%);
+    transition: clip-path 0.25s ease-out;
+}
+.section-link-btn:hover::before, .section-link-btn:focus-visible::before {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+/* ボタンが1つだけの欄（紹介ページへのリンク）は横幅いっぱいに */
+.section-link-btn:only-child { grid-column: 1 / -1; }
+/* 右端の矢印 */
+.section-link-btn::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border: solid #ffffff;
+    border-width: 3px 3px 0 0;
+    transform: translateY(-50%) rotate(45deg);
 }
 
-/* 好きなもの紹介 */
-.section-title {
-    margin: 30px 0 0;
-    text-align: center;
-    color: var(--red-text);
+/* 誰やねん */
+.about-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px 36px;
 }
-.interest-section {
-    border-left: 4px solid var(--red);
+.about p { margin: 0; font-size: 1.05rem; line-height: 1.9; }
+
+/* 箇条書き：行頭はひし形のランプ */
+.container ul { margin: 0; padding: 0; list-style: none; }
+.container li { position: relative; padding-left: 24px; }
+.container li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: calc(0.875em - 5px);
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    transform: rotate(45deg);
 }
+.about ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    column-gap: 24px;
+}
+.about li { padding-block: 7px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.about li::before { top: calc(0.875em + 2px); }
+
+/* 好きなもの紹介：広い画面では2列 */
+.interest-list { columns: 2; column-gap: 20px; margin-top: 20px; }
+.interest-section { break-inside: avoid; margin-bottom: 20px; }
 .interest-section h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1.4;
     color: var(--red-text);
 }
-.interest-section p {
-    margin: 0;
-    line-height: 1.6;
-    color: var(--text-muted);
-}
+.interest-section p { margin: 0; color: var(--text-sub); }
+.interest-section ul { margin-top: 10px; }
+.interest-section li { font-weight: 700; }
+.interest-section li p { font-weight: 400; }
+.interest-section li + li { margin-top: 6px; }
 
-/* フッター */
+/* ---------- フッター ---------- */
 .footer {
-    margin-top: 40px;
-    padding: 20px;
+    padding: 30px 20px;
     text-align: center;
-    background-color: #000;
-    color: #ececec;
-    border-top: 2px solid var(--red);
+    background: var(--night);
+    color: #ececf4;
+    border-top: 6px solid var(--red);
 }
 .footer p { margin: 0; }
-.last-updated {
-    font-size: 0.9em;
-    color: #9a9a9a;
-}
+.last-updated { font-size: 0.9em; color: #b9b3cc; }
 
-/* 「何が好きー？」ボタン（script.js が body の末尾に追加する）
-   ブラウザ標準のボタンの見た目のまま、余白だけ 0 にしている（以前の一括リセットと同じ見た目） */
+/* 「何が好きー？」ボタン（script.js が body の末尾に追加する） */
 .like-btn {
-    margin: 0;
-    padding: 0;
-    color-scheme: light; /* ダークモードでも見た目を変えない */
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    border: 0;
+    font: 900 1.1rem var(--display);
+    color: #ffffff;
+    background: var(--red);
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
+.like-btn:hover { background: var(--violet); }
 
-@media (max-width: 768px) {
-    .header h1 {
-        font-size: 2rem;
-    }
+@media (max-width: 860px) {
+    .sns-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .header-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 36px 50px; gap: 32px; }
+    .emblem { grid-area: 2 / 1; width: min(76vw, 300px); margin: 0; justify-self: center; }
+    .about-panel { grid-template-columns: minmax(0, 1fr); }
+    .interest-list { columns: 1; }
 }
 
 @media (max-width: 600px) {
-    .container { padding: 0 16px; }
+    .header-inner { padding-inline: 16px; }
+    .container { padding: 0 16px 48px; }
+    .container > section { margin-top: 44px; }
+    .sns-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sns-links a { padding-inline: 14px; font-size: 0.9rem; text-align: center; }
+    .section-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .section-link-btn { min-height: 64px; }
+    .about-panel, .interest-section { padding: 22px 18px; }
 }
 
 /* 「動きを減らす」設定（OS のアクセシビリティ設定）の閲覧者には、アニメーションと切り替え効果を止める */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -213,14 +383,15 @@ body {
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
-        --bg: #121212;
-        --bg-card: #1c1c1e;
-        --text: #e6e6e6;
-        --text-muted: #a8a8ad;
-        --text-sub: #c2c2c2;
-        --border: #3a3a3f;
-        --heading: #f5f5f5;
-        --red-text: #ff6b72;
-        --black-fill: #737373; /* カードに対して 3:1 以上、白い文字が 4.5:1 以上 */
+        --bg: #0f0d17;
+        --seam: #191624;
+        --panel: #1b1827;
+        --line: #48425f;
+        --text: #f0eef6;
+        --text-sub: #c6c1d4;
+        --red-text: #ff737b;
+        --violet: #6f35d6;
+        --hatch: #2e2942;
+        --focus-ring: #ffc21a;
     }
 }

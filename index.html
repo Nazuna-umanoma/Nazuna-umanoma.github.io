@@ -4,13 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>プロフィール | 凪不凪</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="common/loading.css?v=1">
+    <script src="common/loading.js?v=1"></script>
+    <script>
+        // サイトを開いた最初だけオープニングを出す（見た目は style.css、終わりの処理は script.js）
+        // 同じタブで戻ってきたときと、「動きを減らす」設定のときは出さない
+        try {
+            if (!sessionStorage.getItem('nazuna:intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                sessionStorage.setItem('nazuna:intro', '1');
+                document.documentElement.classList.add('intro');
+            }
+        } catch (e) { /* 保存できない環境では出さない */ }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@900&amp;display=swap">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <header class="header">
-        <img src="nazuna.webp" alt="凪不凪のアイコン（黒い馬の頭のシルエットに「nazuna」の文字）" class="profile-photo">
-        <h1>凪不凪（ナズナ）</h1>
-        <p>Nazuna</p>
+        <div class="header-inner">
+            <!-- アイコンの周りのネオン管は style.css の .emblem -->
+            <div class="emblem">
+                <img src="nazuna.webp" alt="凪不凪のアイコン（黒い馬の頭のシルエットに「nazuna」の文字）" class="profile-photo">
+            </div>
+            <div class="header-name">
+                <h1>凪不凪（ナズナ）</h1>
+                <p>Nazuna</p>
+            </div>
+        </div>
     </header>
 
     <main class="container">
@@ -44,6 +66,7 @@
 
         <section class="about">
             <h2>誰やねん</h2>
+            <div class="about-panel">
             <p>
                 凡人です。<br>
                 本サイトはだいたいClaudeとかGeminiを使って作成しています。<br>
@@ -58,6 +81,7 @@
                 <li>小説を書きます</li>
                 <li>ギター練習中</li>
             </ul>
+            </div>
         </section>
 
         <!-- 好きなもの紹介セクション -->
@@ -69,6 +93,7 @@
                 <a href="hobby/index.html" class="section-link-btn">狂ってるオタクがもっと見たければこちら</a>
             </div>
 
+            <div class="interest-list">
             <article class="interest-section">
                 <h3>Roselia（BanG Dream!）</h3>
                 <p>
@@ -142,6 +167,7 @@
                     あとメカとかミリタリーとかも好きです<br>
                 </p>
             </article>
+            </div>
         </section>
     </main>
 
@@ -152,6 +178,6 @@
     </footer>
 
     <script src="common/site.js?v=1"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

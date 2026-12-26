@@ -12,11 +12,12 @@ GitHub Pages で `main` ブランチがそのまま公開されます（https://
 github.io/
 ├── index.html            トップ（プロフィール）
 ├── style.css             トップのスタイル
-├── script.js             トップの処理（最終更新日の表示、「何が好きー？」ボタン）
+├── script.js             トップの処理（最終更新日の表示、「何が好きー？」ボタン、オープニングの終了）
 ├── nazuna.webp           プロフィール画像（全ページのヘッダーでも使用）
 ├── 404.html              存在しない URL を開いたときのページ
 ├── common/               全ページ・複数ページで共通のファイル
 │   ├── common.css        作品ページ共通のスタイル（ヘッダー・カード・ボタン・フッター・ダークモード）
+│   ├── loading.js / loading.css  全ページ共通の「Now Loading......」画面（表示時間は loading.js の先頭）
 │   ├── site.js           全ページ共通の処理（著作権表示の年を今年にする）
 │   └── songs.js          Roselia のオリジナル曲一覧（曲選出とライブデータベースで共通）
 ├── shindan/              推しCP診断（index.html → quiz.html → result.html）
