@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好きなもの紹介 - 凪不凪（ナズナ）</title>
+    <link rel="stylesheet" href="../common/common.css?v=2">
+    <link rel="stylesheet" href="hobby.css?v=1">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html" class="home-link">
+            <img src="../nazuna.webp" alt="">凪不凪（ナズナ）
+        </a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>好きなもの紹介</h1>
+            <p>オタクが好きなものを好きなだけ語るページ。見出しを押すと開きます。</p>
+        </section>
+
+        <!-- すべて開く／閉じるボタン（JavaScript が動くときだけ hobby.js が表示する） -->
+        <div class="toggle-all" id="toggle-all" hidden>
+            <button type="button" class="btn btn-ghost" id="btn-open-all">すべて開く</button>
+            <button type="button" class="btn btn-ghost" id="btn-close-all">すべて閉じる</button>
+        </div>
+
+        <!-- 項目を増やすときは <details class="card hobby …" id="英字の名前"> … </details> をまるごと複製する。
+             id はページ内の目印（hobby/index.html#roselia で開いた状態で表示）。
+             色は class の2つ目（hobby-roselia など）で決まる。新しい色は hobby.css に追加する -->
+
+        <details class="card hobby hobby-roselia" id="roselia">
+            <summary>
+                <span class="hobby-title">Roselia（BanG Dream!）</span>
+                <span class="hobby-lead">脳を焼かれている（現在進行形）</span>
+            </summary>
+            <div class="hobby-body">
+                <h3>どんなバンド？</h3>
+                <p>（ここに紹介文）</p>
+
+                <h3>現地参戦したライブ</h3>
+                <ul>
+                    <li>Sei stark</li>
+                    <li>アニサマ2025 ThanXX! DAY1</li>
+                    <li>Neuweltfahrt 東京 DAY1,2</li>
+                    <li>Lehre der Rose DAY1,2</li>
+                </ul>
+                <p>次回参戦予定→Roselia 10th Tour 東京</p>
+            </div>
+        </details>
+
+        <details class="card hobby hobby-lisayuki" id="lisayuki">
+            <summary>
+                <span class="hobby-title">リサゆき</span>
+                <span class="hobby-lead">今井リサ × 湊友希那</span>
+            </summary>
+            <div class="hobby-body">
+                <h3>リサゆきとは</h3>
+                <p>（ここに紹介文）</p>
+            </div>
+        </details>
+
+        <details class="card hobby hobby-keiba" id="keiba">
+            <summary>
+                <span class="hobby-title">競馬</span>
+                <span class="hobby-lead">好きな馬・好きなレース</span>
+            </summary>
+            <div class="hobby-body">
+                <h3>好きな馬</h3>
+                <ul>
+                    <li>エフフォーリア</li>
+                    <li>シンボリルドルフ</li>
+                    <li>ドルチェモア</li>
+                    <li>レッドラディエンス</li>
+                    <li>リバティアイランド</li>
+                </ul>
+
+                <h3>好きなレース</h3>
+                <ul>
+                    <li>2021 天皇賞（秋）</li>
+                    <li>2021 ジャパンカップ</li>
+                    <li>2023 オークス</li>
+                    <li>2024 有馬記念</li>
+                    <li>2025 スプリンターズS</li>
+                    <li>2026 オークス</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="btn-area">
+            <a href="../index.html" class="btn btn-ghost">プロフィールに戻る</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span class="copyright-year">2026</span> 凪不凪（ナズナ）. All rights reserved.</p>
+    </footer>
+
+    <script src="../common/site.js?v=1"></script>
+    <script src="hobby.js?v=1"></script>
+</body>
+</html>

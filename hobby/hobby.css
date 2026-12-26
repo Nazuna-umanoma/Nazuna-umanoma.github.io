@@ -1,0 +1,138 @@
+/* hobby.css - 好きなもの紹介ページのスタイル
+   ページ全体の差し色（ヘッダーの下線・タイトル・ボタン）はトップページと同じ赤。
+   各カードは項目ごとに色を変えている（下の「項目ごとの色」）。
+   共通部分（ヘッダー・カード・ボタン・フッターなど）は ../common/common.css にあり、
+   ここには差し色と開け閉めできるカードの見た目を書いています。 */
+
+:root {
+    --red: #e50914;
+    --red-text: var(--red);   /* 文字に使う赤（ダークモードでは明るくする） */
+
+    /* 共通部分の差し色（common.css の説明を参照） */
+    --accent: var(--red);
+    --accent-heading: var(--red);
+    --header-hover: #ff6b72;  /* ヘッダーは常に黒地なので両モード共通 */
+    --hero-color: var(--red-text);
+    --hero-spacing: 0.05em;
+    --badge-bg: var(--black-fill);
+    --btn-primary: var(--red);
+    --btn-primary-hover: var(--black-fill);
+    --ghost-border: #bbbbbb;
+    --ghost-hover: var(--red-text);
+    --focus-ring: var(--red);
+}
+
+/* 項目ごとの色
+     --item-text  見出し・小見出し・「＋」の文字色（カードの背景に対して 4.5:1 以上）
+     --item-bar   カードの左の線（2色並べるときはグラデーションにする） */
+.hobby {
+    --item-text: var(--red-text);
+    --item-bar: linear-gradient(var(--red), var(--red));
+}
+.hobby-roselia {   /* Roselia の青 */
+    --item-text: #3344aa;
+    --item-bar: linear-gradient(#3344aa, #3344aa);
+}
+.hobby-lisayuki {  /* 今井リサのオレンジ赤 → 湊友希那の紫 */
+    --item-text: #881188;
+    --item-bar: linear-gradient(#dd2200, #881188);
+}
+.hobby-keiba {     /* 芝の緑 */
+    --item-text: #2e7d32;
+    --item-bar: linear-gradient(#2e7d32, #2e7d32);
+}
+
+/* すべて開く／閉じるボタン */
+.toggle-all {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+.toggle-all[hidden] { display: none; }
+.toggle-all .btn {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+}
+
+/* 開け閉めできるカード（<details>）
+   左の線は common.css の border-left の代わりに背景で描く（グラデーションを使えるようにするため） */
+.hobby {
+    padding: 0;
+    border-left: 1px solid var(--border);
+    background: var(--item-bar) left top / 4px 100% no-repeat, var(--bg-card);
+    background-origin: border-box;
+}
+.hobby summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 18px 48px 18px 24px;
+    cursor: pointer;
+    position: relative;
+    list-style: none;          /* ブラウザ標準の三角を消す */
+}
+.hobby summary::-webkit-details-marker { display: none; }
+
+/* 右端の「＋」：開くと「−」になる */
+.hobby summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--item-text);
+}
+.hobby[open] summary::after { content: "−"; }
+.hobby summary:hover .hobby-title { color: var(--item-text); }
+
+.hobby-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--heading);
+    transition: color 0.2s;
+}
+.hobby[open] .hobby-title { color: var(--item-text); }
+.hobby-lead {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.hobby-body {
+    padding: 4px 20px 20px 24px;
+    border-top: 1px solid var(--border);
+}
+.hobby-body h3 {
+    margin: 18px 0 6px;
+    font-size: 1.05rem;
+    color: var(--item-text);
+}
+.hobby-body p { margin: 0 0 8px; }
+.hobby-body ul {
+    margin: 0 0 8px;
+    padding-left: 1.5em;
+}
+
+/* ダークモード：文字や線に使う色を明るくする（暗い背景に対して文字 4.5:1 以上、線 3:1 以上） */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --red-text: #ff6b72;
+        --ghost-border: #5a5a5f;
+        --focus-ring: #ff6b72;
+    }
+    .hobby-roselia {
+        --item-text: #8f9bf0;
+        --item-bar: linear-gradient(#6f7fe0, #6f7fe0);
+    }
+    .hobby-lisayuki {
+        --item-text: #d77fd7;
+        --item-bar: linear-gradient(#ff5533, #c060d0);
+    }
+    .hobby-keiba {
+        --item-text: #7cc47f;
+        --item-bar: linear-gradient(#5cb860, #5cb860);
+    }
+}

@@ -26,6 +26,7 @@ github.io/
 ├── angya/                全国行脚（トップからのリンクはまだ閉じている）
 ├── gallery/              写真ギャラリー（PhotoSwipe を vendor/ に同梱）
 ├── plot/                 プロット帳（小説のプロットを練るアプリ。入力はブラウザにだけ保存）
+├── hobby/                好きなもの紹介（トップの「詳しくはこちら」から。中身は index.html に直接書く）
 ├── scripts/
 │   ├── prepare_photos.py 写真ギャラリー用の画像の前処理
 │   ├── check_data.mjs    データの書き間違いの検査
