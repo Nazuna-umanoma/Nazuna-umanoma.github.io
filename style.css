@@ -7,12 +7,12 @@
     color-scheme: light;
     --bg: #e4e6ec;          /* ページの背景 */
     --seam: #d6d9e2;        /* 背景の装甲の継ぎ目 */
+    --rivet: #c3c7d3;       /* 装甲の鋲 */
     --panel: #ffffff;       /* パネルの面 */
     --line: #a9afbf;        /* パネルの縁 */
     --text: #17151f;
     --text-sub: #45434f;    /* 補足の文字 */
     --red: #d90d1a;         /* 塗りの赤（白文字をのせる） */
-    --red-text: #c00a17;    /* 文字に使う赤 */
     --violet: #6a2bd9;      /* SNS のボタン */
     --hatch: #201c30;       /* 作品集のボタン */
     --yellow: #ffc21a;      /* 警告色（飾りだけに使う） */
@@ -36,8 +36,9 @@ body {
     line-height: 1.75;
     color: var(--text);
     background:
+        radial-gradient(circle, var(--rivet) 3px, transparent 3.5px) calc(50% + 14px) -105px / 320px 240px, /* 鋲 */
         linear-gradient(var(--seam) 2px, transparent 2px) 0 0 / 100% 240px,
-        linear-gradient(90deg, var(--seam) 2px, transparent 2px) 50% 0 / 320px 100%,
+        linear-gradient(90deg, var(--seam) 2px, transparent 2px) calc(50% + 160px) 0 / 320px 100%,
         var(--bg);
 }
 
@@ -45,7 +46,10 @@ body {
 .header {
     position: relative;
     overflow: hidden;
-    background: repeating-linear-gradient(var(--night) 0 58px, #21143c 58px 60px); /* Now Loading のシャッターと同じ模様 */
+    /* 奥の壁：斜めの装甲板と赤い継ぎ目を、Now Loading のシャッターと同じ横線の壁に重ねる */
+    background:
+        linear-gradient(115deg, transparent 0 46%, #8f1020 46% calc(46% + 2px), #1c1036 calc(46% + 2px) 64%, #2c1c4e 64% calc(64% + 2px), transparent calc(64% + 2px)),
+        repeating-linear-gradient(var(--night) 0 58px, #21143c 58px 60px);
     color: #ffffff;
 }
 /* 下端の警告ストライプ */
@@ -71,7 +75,7 @@ body {
 .header h1 {
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(2.2rem, 5.2vw, 4rem);
+    font-size: clamp(2.2rem, 5.6vw, 4.6rem);
     font-weight: 900;
     line-height: 1.15;
     white-space: nowrap;
@@ -99,6 +103,7 @@ body {
     padding: 36px;
     border-radius: 50%;
     background: var(--night);
+    isolation: isolate;
 }
 .emblem::before {
     content: '';
@@ -108,6 +113,25 @@ body {
     border-radius: 50%;
     box-shadow: 0 0 5px 1px rgb(200 16 32 / 0.6), 0 0 20px 3px rgb(200 16 32 / 0.35), inset 0 0 5px 1px rgb(200 16 32 / 0.6), inset 0 0 12px 1px rgb(200 16 32 / 0.3);
 }
+/* ネオンが壁を照らす光（ネオンと一緒に点滅する） */
+.emblem-light {
+    position: absolute;
+    z-index: -1;
+    inset: -55%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, transparent 41%, rgb(200 16 32 / 0.34) 45%, rgb(200 16 32 / 0.12) 68%, transparent);
+    pointer-events: none;
+}
+/* 外周の目盛り。2分で1周する */
+.emblem-scale {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    fill: none;
+    animation: scale-turn 120s linear infinite;
+}
+@keyframes scale-turn { to { transform: rotate(1turn); } }
 .profile-photo {
     display: block;
     width: 100%;
@@ -133,12 +157,16 @@ body {
     animation: intro-base 0.7s 2.7s ease-out both;
 }
 .intro .emblem::before { animation: neon-on 1s 0.8s step-end both; }
+/* 暗いあいだは光を弱く、ページが見えるときに壁全体へ広がる */
+.intro .emblem-light { animation: neon-on 1s 0.8s step-end both, intro-light 0.7s 2.7s ease-out both; }
+.intro .emblem-scale { animation: intro-icon 0.7s 2.7s ease-out both, scale-turn 120s linear infinite; }
 .intro .profile-photo { animation: intro-icon 0.5s 2s ease-out both; }
 .intro.is-loading *, .intro.is-loading *::before, .intro.is-loading *::after { animation-play-state: paused; }
 .intro.is-loading #loading, .intro.is-loading #loading * { animation-play-state: running; }
 
 @keyframes intro-page { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-base { from { background-color: #000000; } }
+@keyframes intro-light { from { transform: scale(0.66); filter: opacity(0.45); } }
 @keyframes intro-icon { from { opacity: 0; } }
 /* ジジジ……（点灯）：弱い光で細かく震え、一瞬消えかけてから点く。
    速い点滅なので、光の刺激が強くならないよう、震えている間は暗いまま（0.45 以下）にしている */
@@ -211,10 +239,16 @@ h2::after {
     clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
 }
 
+/* カーソルを乗せたパネルは縁が赤く光る */
+.about-panel, .interest-section { transition: background-color 0.25s; }
+.about-panel:hover, .interest-section:hover { background: var(--red); }
+
 /* リンクボタン共通 */
 .sns-links, .section-links { display: grid; gap: 12px; }
 .sns-links { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-.section-links { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+/* 作品集は、段ごとに横幅いっぱいまで伸ばす（数が増えても端がそろう） */
+.section-links { display: flex; flex-wrap: wrap; }
+.section-link-btn { flex: 1 1 250px; }
 .sns-links a, .section-link-btn {
     position: relative;
     display: flex;
@@ -222,6 +256,8 @@ h2::after {
     color: #ffffff;
     font-weight: 700;
     line-height: 1.4;
+    text-wrap: balance;
+    word-break: auto-phrase; /* 対応ブラウザでは文節の切れ目で改行する */
     text-decoration: none;
 }
 /* ボタンは角を切り落としているので、フォーカス枠は内側に出す */
@@ -235,11 +271,11 @@ h2::after {
     justify-content: center;
     min-height: 52px;
     padding: 8px 20px;
-    background: var(--violet);
+    background: linear-gradient(100deg, var(--red) 50%, var(--violet) 50%) 100% 0 / 220% 100%;
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-    transition: background-color 0.2s;
+    transition: background-position 0.3s ease-out;
 }
-.sns-links a:hover { background: var(--red); }
+.sns-links a:hover, .sns-links a:focus-visible { background-position: 0 0; }
 
 /* 作品集：ハッチ。カーソルを乗せると赤い扉が開く */
 .section-link-btn {
@@ -262,8 +298,6 @@ h2::after {
 .section-link-btn:hover::before, .section-link-btn:focus-visible::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
-/* ボタンが1つだけの欄（紹介ページへのリンク）は横幅いっぱいに */
-.section-link-btn:only-child { grid-column: 1 / -1; }
 /* 右端の矢印 */
 .section-link-btn::after {
     content: '';
@@ -275,7 +309,11 @@ h2::after {
     border: solid #ffffff;
     border-width: 3px 3px 0 0;
     transform: translateY(-50%) rotate(45deg);
+    transition: right 0.25s ease-out;
 }
+.section-link-btn:hover::after, .section-link-btn:focus-visible::after { right: 14px; }
+/* 押し込んだとき */
+.sns-links a:active, .section-link-btn:active { transform: translateY(3px); }
 
 /* 誰やねん */
 .about-panel {
@@ -311,18 +349,51 @@ h2::after {
 .interest-list { columns: 2; column-gap: 20px; margin-top: 20px; }
 .interest-section { break-inside: avoid; margin-bottom: 20px; }
 .interest-section h3 {
-    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -26px -28px 20px;
+    padding: 11px 44px 11px 28px;
     font-family: var(--display);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 900;
     line-height: 1.4;
-    color: var(--red-text);
+    color: #ffffff;
+    background: linear-gradient(115deg, var(--hatch) calc(100% - 74px), var(--red) calc(100% - 73px)); /* 右端は赤い装甲 */
 }
 .interest-section p { margin: 0; color: var(--text-sub); }
 .interest-section ul { margin-top: 10px; }
 .interest-section li { font-weight: 700; }
 .interest-section li p { font-weight: 400; }
 .interest-section li + li { margin-top: 6px; }
+
+/* ---------- 画面に入ったときの起動の動き ----------
+   script.js が html に .fx を、画面に入った部品に .is-seen を付ける。
+   文字は最初から読める状態のままで、動くのは線・ランプ・光だけ。 */
+h2::before { transition: clip-path 0.35s ease-out; clip-path: inset(0); }
+h2::after { transform-origin: 0 50%; transition: transform 0.8s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.fx h2:not(.is-seen)::before { clip-path: inset(0 100% 0 0); }
+.fx h2:not(.is-seen)::after { transform: scaleX(0); }
+/* パネルの上から下へ、赤い光が1回だけ走る */
+.fx .about-panel::after, .fx .interest-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent calc(100% - 70px), rgb(229 9 20 / 0.16) calc(100% - 3px), var(--red) calc(100% - 3px));
+    transform: translateY(-101%);
+    pointer-events: none;
+}
+.fx .about-panel.is-seen::after, .fx .interest-section.is-seen::after { animation: scan 0.9s 0.15s ease-in-out; }
+@keyframes scan { from { transform: translateY(-101%); } to { transform: translateY(30%); opacity: 0; } }
+/* 箇条書きのランプが上から順に灯る */
+.fx .is-seen li::before { animation: lamp 0.3s calc(0.3s + var(--i, 0) * 0.12s) both; }
+.fx :is(.about-panel, .interest-section):not(.is-seen) li::before { background: var(--line); }
+@keyframes lamp { from { background: var(--line); } }
+li:nth-child(2) { --i: 1; }
+li:nth-child(3) { --i: 2; }
+li:nth-child(4) { --i: 3; }
+li:nth-child(5) { --i: 4; }
+li:nth-child(6) { --i: 5; }
 
 /* ---------- フッター ---------- */
 .footer {
@@ -343,11 +414,15 @@ h2::after {
     border: 0;
     font: 900 1.1rem var(--display);
     color: #ffffff;
-    background: var(--red);
+    /* 両端が警告ストライプの起動スイッチ */
+    background:
+        linear-gradient(90deg, transparent 22%, var(--red) 22% 78%, transparent 78%),
+        repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #17151f 14px 28px);
+    box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.35);
     cursor: pointer;
-    transition: background-color 0.2s;
 }
-.like-btn:hover { background: var(--violet); }
+.like-btn:hover { filter: brightness(1.12); }
+.like-btn:active { box-shadow: inset 0 6px 0 rgb(0 0 0 / 0.35); padding-top: 6px; }
 
 @media (max-width: 860px) {
     .sns-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -363,9 +438,11 @@ h2::after {
     .container > section { margin-top: 44px; }
     .sns-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .sns-links a { padding-inline: 14px; font-size: 0.9rem; text-align: center; }
-    .section-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .section-links { gap: 10px; }
+    .section-link-btn { flex-basis: 100%; }
     .section-link-btn { min-height: 64px; }
     .about-panel, .interest-section { padding: 22px 18px; }
+    .interest-section h3 { margin: -22px -18px 16px; padding-left: 18px; background: linear-gradient(115deg, var(--hatch) calc(100% - 44px), var(--red) calc(100% - 43px)); }
 }
 
 /* 「動きを減らす」設定（OS のアクセシビリティ設定）の閲覧者には、アニメーションと切り替え効果を止める */
@@ -385,12 +462,12 @@ h2::after {
         color-scheme: dark;
         --bg: #0f0d17;
         --seam: #191624;
+        --rivet: #2a2539;
         --panel: #1b1827;
         --line: #48425f;
         --text: #f0eef6;
         --text-sub: #c6c1d4;
-        --red-text: #ff737b;
-        --violet: #6f35d6;
+            --violet: #6f35d6;
         --hatch: #2e2942;
         --focus-ring: #ffc21a;
     }
