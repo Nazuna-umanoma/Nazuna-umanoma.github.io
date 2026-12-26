@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 未完のあいだは検索結果に出さない。公開するときはこの1行を消す -->
-    <meta name="robots" content="noindex">
     <title>AW設定資料集 | 凪不凪</title>
     <link rel="stylesheet" href="../common/loading.css?v=1">
     <script src="../common/loading.js?v=1"></script>
@@ -12,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&amp;family=Pirata+One&amp;family=Zen+Antique&amp;family=Zen+Old+Mincho:wght@400;700&amp;display=swap">
     <!-- このページは他のページから独立した見た目なので、common.css は読み込まない -->
-    <link rel="stylesheet" href="alterWorld.css?v=4">
+    <link rel="stylesheet" href="alterWorld.css?v=7">
 </head>
 <body>
     <header class="hero" id="top">
@@ -33,7 +31,7 @@
             <!-- ドラゴンのいるビル -->
             <path fill="#0c1c1e" d="M1238,446h118V900h-118z M1231,446h132v8h-132z"/>
             <path fill="#d9e3a8" d="M1265,462h8v8h-8zM1279,480h8v8h-8zM1335,480h8v8h-8zM1265,498h8v8h-8zM1293,534h8v8h-8zM1251,552h8v8h-8zM1293,552h8v8h-8zM1265,570h8v8h-8zM1335,570h8v8h-8z"/><path fill="#f0b45c" d="M1279,462h8v8h-8zM1251,480h8v8h-8zM1293,570h8v8h-8z"/>
-            <g transform="translate(1300 447) scale(.66)">
+            <g transform="translate(1321 447) scale(.42)">
                 <path fill="#1b3231" d="M-16,-118 C-24,-170 -6,-232 12,-280 L8,-300 L24,-281 C46,-262 62,-236 70,-204 L24,-110Z"/>
                 <g fill="#060d0f">
                     <path d="M-10,-112 C8,-158 32,-208 54,-262 L52,-283 L66,-262 C114,-236 152,-178 160,-94 C147,-117 131,-124 116,-118 C119,-96 113,-74 100,-56 C95,-80 84,-90 70,-90 C67,-74 60,-60 46,-48 Z"/>
@@ -78,11 +76,17 @@
 
         <a href="../index.html" class="home-link">凪不凪のプロフィールへ</a>
         <div class="hero-text">
-            <h1>Alter World</h1>
+            <h1>Alter World<span class="status" id="status" hidden></span></h1>
             <p class="work-title" id="work-title" lang="en">End Night</p>
             <p class="work-lead" id="work-lead"></p>
         </div>
     </header>
+
+    <!-- 2作品に共通の世界観（中身は data.js の AW_COMMON。押すと開く） -->
+    <details class="common" id="common">
+        <summary><h2 id="common-title">アルターワールドの世界</h2></summary>
+        <div class="world" id="common-body"></div>
+    </details>
 
     <!-- 作品の選択と、ページ内の移動（スクロールしても上に残る） -->
     <div class="bar">
@@ -91,10 +95,11 @@
             <button type="button" data-pick="sr" aria-pressed="false" lang="en">Star Rising</button>
         </div>
         <nav class="jump" aria-label="ページ内の移動">
-            <a href="#world">世界観</a>
+            <a href="#synopsis">あらすじ</a>
+            <a href="#world">世界</a>
             <a href="#timeline">年表</a>
             <a href="#characters">キャラクター</a>
-            <a href="#groups">種族・組織</a>
+            <a href="#groups">組織・種族・国家</a>
         </nav>
     </div>
 
@@ -102,8 +107,12 @@
     <main>
         <noscript><p class="notice">このページを見るには JavaScript を有効にしてください。</p></noscript>
         <p class="notice" id="notice" hidden></p>
+        <section id="synopsis">
+            <h2>あらすじ</h2>
+            <div class="synopsis" id="synopsis-body"></div>
+        </section>
         <section id="world">
-            <h2>世界観</h2>
+            <h2>世界</h2>
             <div class="world" id="world-body"></div>
         </section>
         <section id="timeline">
@@ -115,10 +124,11 @@
             <div class="characters" id="characters-body"></div>
         </section>
         <section id="groups">
-            <h2>種族・組織</h2>
+            <h2>組織・種族・国家</h2>
             <div class="groups">
-                <div><h3>種族</h3><dl id="races-body"></dl></div>
                 <div><h3>組織</h3><dl id="orgs-body"></dl></div>
+                <div><h3>種族</h3><dl id="races-body"></dl></div>
+                <div><h3>国家</h3><dl id="nations-body"></dl></div>
             </div>
         </section>
     </main>
@@ -129,8 +139,8 @@
     </footer>
 
     <script src="../common/site.js?v=1"></script>
-    <script src="data.js?v=3"></script>
+    <script src="data.js?v=6"></script>
     <script src="parts.js?v=3"></script>
-    <script src="alterWorld.js?v=3"></script>
+    <script src="alterWorld.js?v=6"></script>
 </body>
 </html>

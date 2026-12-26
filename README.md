@@ -25,10 +25,10 @@ github.io/
 ├── musicsort/            Roselia曲選出
 ├── live-data/            Roseliaライブデータベース
 ├── ss-gacha/             小説お題ガチャ
-├── angya/                全国行脚（トップからのリンクはまだ閉じている）
+├── angya/                全国行脚（準備中として公開）
 ├── gallery/              写真ギャラリー（PhotoSwipe を vendor/ に同梱）
 ├── plot/                 プロット帳（小説のプロットを練るアプリ。入力はブラウザにだけ保存）
-├── alterWorld/           AW設定資料集（創作「アルターワールド」の設定。見た目は独立。トップからのリンクはまだ閉じている）
+├── alterWorld/           AW設定資料集（創作「アルターワールド」の設定。見た目は独立。準備中として公開）
 ├── hobby/                好きなもの紹介（トップの「詳しくはこちら」から。中身は index.html に直接書く。見た目の土台はトップの style.css）
 ├── scripts/
 │   ├── prepare_photos.py 写真ギャラリー用の画像の前処理
@@ -93,8 +93,8 @@ github.io/
 
 - 観光地を `SPOTS` に1ブロックずつ書き足します（`name`・`pref`・`city`・`region`・`description`・`tags`・`ss`）
 - `ss`（短編小説）は `` ` `` で囲み、そのまま改行すればページでも改行されます
-- まだ未完成のため、トップページの「作品集」からのリンクは `index.html` 内でコメントにして閉じてあります。
-  公開するときは、その行の `<!--` と `-->` を外します
+- 「準備中」として公開しています。完成したら、`ANGYA_CONFIG` の `status` を `''` にし、
+  トップページ（`index.html`）のリンクの「(準備中)」も消します
 
 ### プロット帳（`plot/`）
 
@@ -118,15 +118,16 @@ github.io/
 
 ### AW設定資料集（`alterWorld/data.js`）
 
-- `AW_WORKS` の `en` が End Night、`sr` が Star Rising です。それぞれ世界観（`world`）・年表（`timeline`）・
-  キャラクター（`characters`）・種族（`races`）・組織（`orgs`）を1項目ずつ書き足します
+- `AW_COMMON` は2作品に共通の世界観です。扉絵のすぐ下に、押すと開く形で出ます（`#common` を付けた URL なら開いた状態で表示）
+- `AW_WORKS` の `en` が End Night、`sr` が Star Rising です。それぞれあらすじ（`synopsis`）・世界（`world`）・
+  年表（`timeline`）・キャラクター（`characters`）・組織（`orgs`）・種族（`races`）・国家（`nations`）を書きます
 - `text` が空の項目は、ページに「準備中」と出ます
 - キャラクターの `text` は一覧に出る簡単な紹介、`profile` と `detail` は「詳細」ボタンの先（`character.html`）にだけ出る内容です。
   `id` は詳細ページの URL になるので、半角英数字で、同じ作品の中で重ならないように付けます
 - `?work=sr` を付けた URL で開くと、最初から Star Rising が表示されます
-- まだ未完成のため、トップページの「作品集」からのリンクは `index.html` 内でコメントにして閉じてあります。
-  公開するときは、その行の `<!--` と `-->` を外し、`alterWorld/index.html` と `alterWorld/character.html` の `noindex` の行も消します
-- **⚠** リンクを閉じていても、push すると URL を知っている人やリポジトリを見た人は読めます。公開前の設定は書かないでください
+- 「準備中」として公開しています。完成したら、`data.js` の `AW_STATUS` と `AW_NOTICE` を `''` にし、
+  トップページ（`index.html`）のリンクの「(準備中)」も消します
+- **⚠** まだ見せたくない設定やネタバレは `data.js` に書かないでください。push すると誰でも読めます
 
 ### トップページ（`index.html`）
 

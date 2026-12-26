@@ -10,7 +10,8 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('angya-title').textContent = ANGYA_CONFIG.title;
     document.getElementById('angya-description').textContent = ANGYA_CONFIG.description;
-    document.getElementById('spot-count').textContent = `収録数 ${SPOTS.length}か所`;
+    document.getElementById('spot-count').textContent =
+        (ANGYA_CONFIG.status ? `${ANGYA_CONFIG.status}・` : '') + `収録数 ${SPOTS.length}か所`;
 
     document.getElementById('draw-btn').addEventListener('click', draw);
     document.getElementById('clear-history-btn').addEventListener('click', clearHistory);

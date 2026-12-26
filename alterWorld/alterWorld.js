@@ -20,18 +20,23 @@
 
     const group = g => el('div', '', el('dt', '', g.name), body('dd', g.text));
 
+    // 世界の1項目（共通の世界観と、作品ごとの「世界」で同じ形）
+    const topic = t => el('div', '', el('h3', '', t.title), body('p', t.text));
+
     function render(key) {
         const w = AW_WORKS[key];
         document.documentElement.dataset.work = key; // 配色と情景は CSS がこれを見て切り替える
         document.title = `${w.title} - AW設定資料集 | 凪不凪`;
         $('work-title').textContent = w.title;
         $('work-lead').textContent = w.lead;
-        $('world-body').replaceChildren(...w.world.map(t => el('div', '', el('h3', '', t.title), body('p', t.text))));
+        $('synopsis-body').replaceChildren(body('p', w.synopsis));
+        $('world-body').replaceChildren(...w.world.map(topic));
         $('timeline-body').replaceChildren(...w.timeline.map(t => el('li', '',
             el('p', 'year', t.year), el('div', '', el('h3', '', t.title), body('p', t.text)))));
         $('characters-body').replaceChildren(...w.characters.map(c => character(c, key)));
-        $('races-body').replaceChildren(...w.races.map(group));
         $('orgs-body').replaceChildren(...w.orgs.map(group));
+        $('races-body').replaceChildren(...w.races.map(group));
+        $('nations-body').replaceChildren(...w.nations.map(group));
         document.querySelectorAll('[data-pick]').forEach(b => {
             b.setAttribute('aria-pressed', String(b.dataset.pick === key));
         });
@@ -55,14 +60,23 @@
         b.addEventListener('click', () => pick(b.dataset.pick));
     });
 
+    if (AW_STATUS) {
+        $('status').textContent = AW_STATUS;
+        $('status').hidden = false;
+    }
     if (AW_NOTICE) {
         $('notice').textContent = AW_NOTICE;
         $('notice').hidden = false;
     }
+    // 共通の世界観は作品を切り替えても変わらないので、最初に1回だけ並べる
+    $('common-title').textContent = AW_COMMON.title;
+    $('common-body').append(...AW_COMMON.world.map(topic));
+
     render(new URLSearchParams(location.search).get('work') === 'sr' ? 'sr' : 'en');
     // #timeline などを付けて開かれたときは、中身を並べ終えてからその位置へ移動する
     const target = location.hash && $(location.hash.slice(1));
     if (target) {
+        if (target.id === 'common') target.open = true;
         const jump = () => target.scrollIntoView({ behavior: 'instant' });
         jump();
         window.addEventListener('load', jump); // 文字の読み込みで高さが変わるので、終わったら合わせ直す

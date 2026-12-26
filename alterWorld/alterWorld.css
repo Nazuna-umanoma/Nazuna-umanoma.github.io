@@ -47,7 +47,7 @@ a { color: inherit; }
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: min(calc(100svh - 60px), 820px);
+    min-height: min(calc(100svh - 140px), 820px);
     padding: 20px var(--pad) clamp(28px, 6vw, 72px);
     overflow: hidden;
     color: #ffffff;
@@ -61,12 +61,53 @@ a { color: inherit; }
 .hero :focus-visible { outline-color: #ffffff; }
 .hero-text { max-width: 620px; text-shadow: 0 1px 14px rgb(5 11 30 / 0.65); }
 .hero h1 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+.status { /* 「準備中」の札 */
+    display: inline-block;
+    margin-left: 0.8em;
+    padding: 3px 14px;
+    background: #ffffff;
+    color: #0b1517;
+    font-size: 1rem;
+    text-shadow: none;
+    vertical-align: middle;
+}
+.status[hidden] { display: none; }
 .work-title {
     margin: 4px 0 14px;
     font: 400 clamp(4rem, 10.5vw, 8.5rem)/0.95 var(--latin);
 }
 [data-work="sr"] .work-title { font-weight: 700; font-size: clamp(3.4rem, 9vw, 7.2rem); }
 .work-lead { font-size: 1.125rem; font-weight: 700; line-height: 1.8; word-break: auto-phrase; text-wrap: balance; }
+
+/* ---------- 2作品に共通の世界観（トグル） ---------- */
+.common { background: var(--band); border-bottom: 1px solid var(--line); transition: background-color 0.6s; }
+.common summary, .common .world { padding-inline: max(5vw, 20px, (100% - 1160px) / 2); }
+.common summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 80px;
+    cursor: pointer;
+    list-style: none;
+}
+.common summary::-webkit-details-marker { display: none; }
+.common summary::after { /* 開閉の矢印 */
+    content: '';
+    flex: none;
+    width: 13px;
+    height: 13px;
+    margin-right: 4px;
+    border: solid var(--accent);
+    border-width: 0 3px 3px 0;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.25s;
+}
+.common[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.common summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.common summary:focus-visible { outline-offset: -5px; }
+.common h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.common .world { padding-block: 20px clamp(40px, 5vw, 64px); }
 
 /* ---------- 作品の選択とページ内の移動 ---------- */
 .bar {
@@ -111,6 +152,8 @@ h2 { margin-bottom: clamp(24px, 4vw, 44px); font-size: clamp(2rem, 4.6vw, 3rem);
 h3 { font-size: 1.4rem; }
 .text { white-space: pre-line; overflow-wrap: anywhere; }
 .is-empty { color: var(--sub); }
+
+.synopsis { max-width: 42em; font-size: 1.125rem; }
 
 .world { display: grid; gap: 32px; }
 .world > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 4px 32px; align-items: baseline; }
@@ -171,7 +214,7 @@ h3 { font-size: 1.4rem; }
 .facts dt { flex: none; color: var(--sub); }
 .characters .text { margin-top: 8px; }
 
-.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 88px); }
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 56px); }
 .groups h3 { font-size: 1.6rem; }
 .groups dl > div { padding-block: 18px; border-bottom: 1px solid var(--line); }
 .groups dt { font-size: 1.25rem; }
@@ -206,19 +249,21 @@ footer a { display: inline-block; padding: 8px; text-underline-offset: 5px; }
 footer p { font-size: 0.9rem; color: var(--sub); }
 
 /* ---------- 狭い画面 ---------- */
-@media (max-width: 860px) {
+@media (max-width: 960px) {
     html { scroll-padding-top: 112px; }
     .bar { flex-direction: column; }
     .switch button { flex: 1; min-width: 0; min-height: 56px; padding: 0 8px; }
     .jump { justify-content: space-around; padding: 0 4px; border-top: 1px solid var(--line); }
-    .jump a { min-height: 46px; padding: 0 6px; font-size: 0.95rem; }
+    .jump a { min-height: 46px; padding: 0 4px; font-size: 0.875rem; }
+    .groups { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-    .hero { min-height: min(calc(100svh - 104px), 640px); }
+    .common summary { min-height: 68px; }
+    .hero { min-height: min(calc(100svh - 172px), 640px); }
     .sheet { grid-template-columns: minmax(0, 1fr); }
     .sheet .portrait { position: static; max-height: none; }
     .bar-work { display: none; }
-    .world > div, .groups { grid-template-columns: minmax(0, 1fr); }
+    .world > div { grid-template-columns: minmax(0, 1fr); }
     .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 44px; }
     .timeline li::before { left: 13px; }
     .timeline li::after { left: 0; }
@@ -226,5 +271,5 @@ footer p { font-size: 0.9rem; color: var(--sub); }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    body, .scene, .bar, main section:nth-of-type(even) { transition: none; }
+    body, .scene, .common, .common summary::after, .bar, main section:nth-of-type(even) { transition: none; }
 }
